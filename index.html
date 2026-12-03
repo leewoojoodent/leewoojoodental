@@ -196,53 +196,94 @@
       from { opacity: 0; transform: translateY(24px); }
       to { opacity: 1; transform: translateY(0); }
     }
+  
+    .clinic-bar {position:sticky;top:0;z-index:45;background:#faf9f5f5;border-bottom:1px solid #d9d9d0;color:#203b37}
+    .clinic-inner {max-width:1200px;margin:auto;padding:0 clamp(16px,4vw,60px)}
+    .clinic-bar .clinic-inner {height:64px;display:flex;align-items:center;gap:18px}
+    .clinic-bar img {width:auto;height:40px;max-width:28vw;object-fit:contain}
+    .clinic-bar select {font:inherit;background:transparent;max-width:68px}
+    .clinic-bar a,.clinic-bar select {font-size:14px}
+    .clinic-book {margin-left:auto;border-bottom:1px solid currentColor}
+    .clinic-intro {background:#f6f5ef;color:#183d36}
+    .clinic-stage {display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:4%;padding-block:clamp(44px,7vw,96px)}
+    .clinic-stage h1 {font:normal clamp(58px,7.5vw,108px)/.96 Georgia,serif;letter-spacing:-.065em;margin:0}
+    .clinic-stage h1 em {font-weight:normal;color:#497166}
+    .clinic-stage p {margin:24px 0;font-size:clamp(16px,1.7vw,22px);line-height:1.65;word-break:keep-all}
+    .clinic-stage a {display:inline-block;border-bottom:1px solid #73938a;padding:6px 0;color:#274e44}
+    .clinic-photo {width:100%;aspect-ratio:1.12;object-fit:cover;border-radius:48% 48% 3px 3px}
+    #explore,.clinic-detail {scroll-margin-top:70px}
+    #explore {padding-block:24px 52px;background:white}
+    .clinic-detail {border-bottom:1px solid #d5dcd6}
+    .clinic-detail summary {max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer;padding:19px clamp(18px,4vw,48px);font-size:clamp(18px,2vw,25px);font-weight:550;color:#203e38}
+    .clinic-detail summary::-webkit-details-marker {display:none}
+    .clinic-detail summary::after {content:'+';font:300 26px system-ui;color:#648478}
+    .clinic-detail[open] summary::after {content:'−'}
+    .clinic-detail summary:hover {background:#f6f8f4}
+    @media(max-width:700px){.clinic-stage{grid-template-columns:1fr;padding-block:42px 22px;gap:22px}.clinic-stage h1{font-size:clamp(54px,12vw,76px)}.clinic-stage p{margin:14px 0 6px}.clinic-photo{aspect-ratio:3.4;border-radius:3px}.clinic-bar .clinic-inner{gap:10px;height:56px}}
+
   </style>
 </head>
 <body class="bg-[#f7f5f1] text-[#171717] antialiased">
   <!-- Header -->
-  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 border-b border-white/12 bg-[#081313]/72 backdrop-blur-xl">
-    <div class="mx-auto hidden max-w-7xl justify-end px-5 pt-2 lg:flex lg:px-8">
-      <div class="lang-switcher flex items-center gap-1 rounded-full border border-white/15 bg-white/10 p-1 text-[9px] font-semibold text-white backdrop-blur" aria-label="언어 선택">
-        <button type="button" data-lang="en" aria-label="English" class="is-active inline-flex items-center justify-center gap-1">US <span class="lang-flag"><img src="flag-us.jpg" alt="" /></span></button>
-        <button type="button" data-lang="zh" aria-label="中文" class="inline-flex items-center justify-center gap-1">CN <span class="lang-flag"><img src="flag-cn.jpg" alt="" /></span></button>
-        <button type="button" data-lang="ko" aria-label="한국어" class="inline-flex items-center justify-center gap-1">KR <span class="lang-flag"><img src="flag-kr.jpg" alt="" /></span></button>
+  <header class="clinic-bar"><div class="clinic-inner">
+<a href="#home"><img src="logo.png" alt="이우주치과"></a><a class="clinic-book" href="https://naver.me/GbDLIRZB" data-i18n="bookShort">Book Appointment</a><select aria-label="Language"><option value="en">EN</option><option value="ko">한국어</option><option value="zh">中文</option></select></div></header>
+<main><section id="home" class="clinic-intro"><div class="clinic-inner clinic-stage"><div><h1 lang="en">Precision<br><em>and Empathy</em></h1><p data-i18n="clinicMotto">A precise eye for detail. A warm ear for your concerns.</p><a href="#explore"><span data-i18n="clinicExplore">Explore the clinic</span> ↓</a></div><img class="clinic-photo" src="intro-hero.jpg.png" alt=""></div></section><div id="explore"><details class="clinic-detail" id="philosophy"><summary><span data-i18n="navPhilosophy">Philosophy</span></summary><section id="philosophy-content" class="bg-white py-24 md:py-28">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-end">
+        <div class="max-w-3xl">
+          <p class="mb-4 text-sm font-semibold tracking-[0.24em] text-[#087b84]">OUR STANDARD</p>
+          <h2 class="text-4xl font-semibold tracking-[-0.055em] text-neutral-950 md:text-6xl" data-i18n="philosophyTitle">과장하지 않고,<br />필요한 치료를 정확하게</h2>
+          <p class="mt-7 text-lg leading-8 text-neutral-600">
+            치과 치료는 한 번의 선택이 오래 남습니다. 이우주치과는 환자가 이해할 수 있는 설명, 치료 전후의 명확한 기준, 장기적인 유지까지 고려한 진료를 중요하게 생각합니다.
+          </p>
+        </div>
+        <div class="philosophy-visual min-h-[320px] overflow-hidden rounded-[2rem] shadow-xl shadow-black/10">
+        </div>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <article class="overflow-hidden rounded-[1.6rem] bg-white shadow-sm ring-1 ring-black/5">
+          <div class="philosophy-image-wrap relative h-56 overflow-hidden bg-[#eef4f2]">
+            <img src="diagnosis.jpg" alt="정직한 진단을 상징하는 치과 진단 도구" class="philosophy-image h-full w-full object-cover" />
+          </div>
+          <div class="p-7">
+            <h3 class="text-2xl font-semibold tracking-[-0.04em]">정직한 진단</h3>
+            <p class="mt-4 leading-7 text-neutral-600">필요하지 않은 치료를 권하지 않고, 가능한 선택지를 충분히 설명합니다.</p>
+          </div>
+        </article>
+        <article class="overflow-hidden rounded-[1.6rem] bg-white shadow-sm ring-1 ring-black/5">
+          <div class="philosophy-image-wrap relative h-56 overflow-hidden bg-[#f3f1ea]">
+            <img src="aesthetic-guide.jpg" alt="" class="philosophy-focus-bg absolute inset-0 h-full w-full object-cover object-bottom" />
+            <img src="aesthetic-guide.jpg" alt="섬세한 심미 기준을 상징하는 치아 색상 샘플" class="philosophy-focus-main relative h-full w-full object-cover" />
+          </div>
+          <div class="p-7">
+            <h3 class="text-2xl font-semibold tracking-[-0.04em]">섬세한 심미 기준</h3>
+            <p class="mt-4 leading-7 text-neutral-600">치아만 보는 것이 아니라 얼굴형, 웃는 선, 잇몸 라인까지 함께 고려합니다.</p>
+          </div>
+        </article>
+        <article class="overflow-hidden rounded-[1.6rem] bg-white shadow-sm ring-1 ring-black/5">
+          <div class="philosophy-image-wrap relative h-56 overflow-hidden bg-[#ece8df]">
+            <img src="precision.jpg" alt="" class="philosophy-focus-bg absolute inset-0 h-full w-full object-cover object-bottom" />
+            <img src="precision.jpg" alt="오래 가는 결과를 위한 정밀한 치과 장비" class="philosophy-focus-main relative h-full w-full object-cover" />
+          </div>
+          <div class="p-7">
+            <h3 class="text-2xl font-semibold tracking-[-0.04em]">오래 가는 결과</h3>
+            <p class="mt-4 leading-7 text-neutral-600">당장의 변화보다 치료 후 안정성과 유지 관리까지 생각합니다.</p>
+          </div>
+        </article>
       </div>
     </div>
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 lg:px-8">
-      <a href="#home" class="brand-logo flex items-center px-2.5 py-1.5" aria-label="LeeWooJoo Dental Clinic home">
-        <img src="logo.png" alt="이우주치과 로고" class="h-[52px] w-auto md:h-[60px]" />
-      </a>
-      <nav class="site-nav hidden items-center gap-6 text-[20px] font-semibold text-white md:flex">
-        <a href="#philosophy" class="drop-shadow-sm transition hover:text-[#d7c9ad]" data-i18n="navPhilosophy">Philosophy</a>
-        <a href="#general-care" class="drop-shadow-sm transition hover:text-[#d7c9ad]" data-i18n="navGeneral">General Care</a>
-        <a href="#signature-care" class="drop-shadow-sm transition hover:text-[#d7c9ad]" data-i18n="navSpecialty">Specialty Care</a>
-        <a href="#doctor" class="drop-shadow-sm transition hover:text-[#d7c9ad]" data-i18n="navDoctor">Our Dentist</a>
-        <a href="#review" class="drop-shadow-sm transition hover:text-[#d7c9ad]" data-i18n="navReview">Reviews</a>
-        <a href="#location" class="drop-shadow-sm transition hover:text-[#d7c9ad]" data-i18n="navLocation">Location</a>
-      </nav>
-    </div>
-  </header>
-
-  <a href="https://naver.me/GbDLIRZB" target="_blank" rel="noopener noreferrer"
-     class="fixed bottom-4 left-4 z-[60] inline-flex items-center gap-2 rounded-full bg-[#03C75A] px-4 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(0,0,0,0.24)] ring-1 ring-white/35 transition hover:-translate-y-0.5 hover:bg-[#02b350] md:bottom-8 md:left-8 md:px-5 md:py-3.5 md:text-base"
-     aria-label="Book an appointment on Naver">
-    <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white text-base font-black text-[#03C75A]">N</span>
-    <span data-i18n="bookShort">Book Appointment</span>
-  </a>
-
-  <!-- Hero -->
-  <section id="home" class="hero-bg flex min-h-screen items-center pt-24 text-white">
+  </section><section id="clinic-background" class="hero-bg flex min-h-screen items-center pt-24 text-white">
     <div class="mx-auto grid max-w-7xl items-center gap-8 px-5 pb-14 pt-10 md:gap-12 md:py-24 lg:grid-cols-[1.05fr_.95fr] lg:px-8">
       <div>
         <p class="fade-up mb-4 inline-flex rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur md:mb-5" data-i18n="heroBadge">
           English-speaking dental care in Seoul
         </p>
-        <h1 class="mobile-hero-title fade-up-delay max-w-4xl text-[2.85rem] font-semibold leading-[1.04]" data-i18n="mobileHeroTitle">
+        <h2 class="mobile-hero-title fade-up-delay max-w-4xl text-[2.85rem] font-semibold leading-[1.04]" data-i18n="mobileHeroTitle">
           Dental care in Seoul,<br />with clear English consultation.
-        </h1>
-        <h1 class="desktop-hero-title fade-up-delay max-w-4xl text-5xl font-semibold leading-[1.08] md:text-7xl" data-i18n="heroTitle">
+        </h2>
+        <h2 class="desktop-hero-title fade-up-delay max-w-4xl text-5xl font-semibold leading-[1.08] md:text-7xl" data-i18n="heroTitle">
           Dental care in Seoul,<br />with clear English consultation
-        </h1>
+        </h2>
         <p class="fade-up-delay2 mt-5 max-w-2xl text-base leading-7 text-white/84 md:mt-7 md:text-xl md:leading-8" data-i18n="heroDesc">
           LeeWooJoo Dental Clinic is located in Daerim-dong, near Sindaebang Station and Guro Digital Complex. We provide general dentistry, orthodontics, esthetic dentistry, prosthodontics, and implant treatment. Consultations are available in Korean and English.
         </p>
@@ -302,58 +343,46 @@
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- Philosophy -->
-  <section id="philosophy" class="bg-white py-24 md:py-28">
-    <div class="mx-auto max-w-7xl px-5 lg:px-8">
-      <div class="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-end">
-        <div class="max-w-3xl">
-          <p class="mb-4 text-sm font-semibold tracking-[0.24em] text-[#087b84]">OUR STANDARD</p>
-          <h2 class="text-4xl font-semibold tracking-[-0.055em] text-neutral-950 md:text-6xl" data-i18n="philosophyTitle">과장하지 않고,<br />필요한 치료를 정확하게</h2>
-          <p class="mt-7 text-lg leading-8 text-neutral-600">
-            치과 치료는 한 번의 선택이 오래 남습니다. 이우주치과는 환자가 이해할 수 있는 설명, 치료 전후의 명확한 기준, 장기적인 유지까지 고려한 진료를 중요하게 생각합니다.
-          </p>
-        </div>
-        <div class="philosophy-visual min-h-[320px] overflow-hidden rounded-[2rem] shadow-xl shadow-black/10">
-        </div>
+  </section></details>
+<details class="clinic-detail" id="doctor"><summary><span data-i18n="navDoctor">Our Dentist</span></summary><section id="doctor-content" class="bg-[#111827] py-8 text-white md:py-28">
+    <div class="mx-auto grid min-h-[calc(100svh-72px)] max-w-7xl items-center gap-4 px-5 md:min-h-0 md:gap-12 lg:grid-cols-[.85fr_1.15fr] lg:px-8">
+      <div>
+        <p class="mb-2 text-[11px] font-semibold tracking-[0.28em] text-white/38 md:mb-4 md:text-sm">DOCTOR</p>
+        <h2 class="text-[2.15rem] font-semibold leading-[1.08] md:text-6xl" data-i18n="doctorTitle">대표원장이<br />처음부터 끝까지</h2>
+        <p class="mt-7 hidden text-lg leading-8 text-white/68 md:block">
+          오랜 기간 한 자리에서 쌓은 진료 경험을 바탕으로, 환자에게 꼭 맞는 치료 방향을 제안합니다.
+        </p>
+        <p class="mt-20 hidden text-center text-sm italic leading-6 text-white/58" data-i18n="doctorEnglishCommunication"></p>
       </div>
-      <div class="mt-12 grid gap-6 md:grid-cols-3">
-        <article class="overflow-hidden rounded-[1.6rem] bg-white shadow-sm ring-1 ring-black/5">
-          <div class="philosophy-image-wrap relative h-56 overflow-hidden bg-[#eef4f2]">
-            <img src="diagnosis.jpg" alt="정직한 진단을 상징하는 치과 진단 도구" class="philosophy-image h-full w-full object-cover" />
+      <div class="rounded-[1.65rem] bg-white p-3.5 text-neutral-950 shadow-2xl shadow-black/20 md:rounded-[2.4rem] md:p-8 md:shadow-none">
+        <div class="grid gap-2.5 md:grid-cols-[.85fr_1.15fr] md:items-center md:gap-8">
+          <div class="relative mx-auto aspect-[4/5] w-full max-w-[320px] overflow-hidden rounded-[1.1rem] bg-neutral-50 md:rounded-[1.8rem]">
+            <img src="doctor-profile.jpg?v=portrait2" alt="원장 이우주" width="1365" height="2048" class="absolute left-1/2 top-[-9%] h-auto w-[145%] max-w-none -translate-x-1/2" />
           </div>
-          <div class="p-7">
-            <h3 class="text-2xl font-semibold tracking-[-0.04em]">정직한 진단</h3>
-            <p class="mt-4 leading-7 text-neutral-600">필요하지 않은 치료를 권하지 않고, 가능한 선택지를 충분히 설명합니다.</p>
+          <div>
+            <p class="text-[10px] font-semibold tracking-[0.24em] text-neutral-400 md:text-sm">DIRECTOR</p>
+            <h3 class="mt-1 text-[1.7rem] font-semibold leading-none md:mt-3 md:text-4xl">이우주 원장</h3>
+            <p class="mt-1.5 text-sm font-medium text-neutral-700 md:mt-5 md:text-lg">통합치과전문의</p>
+            <ul class="mt-3 hidden space-y-1 text-[11px] leading-4 text-neutral-600 md:block md:mt-6 md:space-y-2.5 md:text-sm md:leading-6">
+              <li>경북대학교 치과대학 졸업</li>
+              <li>Columbia University 보철 · 임플란트 과정 수료</li>
+              <li>(전) NY Columbia Dental Clinic, Aesthetic & Orthodontic dentistry chief</li>
+              <li>(전) 연세제이교정치과 심미보철, 임플란트 담당의</li>
+              <li>대한심미치과학회 · 대한구강악안면임플란트학회 회원</li>
+            </ul>
           </div>
-        </article>
-        <article class="overflow-hidden rounded-[1.6rem] bg-white shadow-sm ring-1 ring-black/5">
-          <div class="philosophy-image-wrap relative h-56 overflow-hidden bg-[#f3f1ea]">
-            <img src="aesthetic-guide.jpg" alt="" class="philosophy-focus-bg absolute inset-0 h-full w-full object-cover object-bottom" />
-            <img src="aesthetic-guide.jpg" alt="섬세한 심미 기준을 상징하는 치아 색상 샘플" class="philosophy-focus-main relative h-full w-full object-cover" />
-          </div>
-          <div class="p-7">
-            <h3 class="text-2xl font-semibold tracking-[-0.04em]">섬세한 심미 기준</h3>
-            <p class="mt-4 leading-7 text-neutral-600">치아만 보는 것이 아니라 얼굴형, 웃는 선, 잇몸 라인까지 함께 고려합니다.</p>
-          </div>
-        </article>
-        <article class="overflow-hidden rounded-[1.6rem] bg-white shadow-sm ring-1 ring-black/5">
-          <div class="philosophy-image-wrap relative h-56 overflow-hidden bg-[#ece8df]">
-            <img src="precision.jpg" alt="" class="philosophy-focus-bg absolute inset-0 h-full w-full object-cover object-bottom" />
-            <img src="precision.jpg" alt="오래 가는 결과를 위한 정밀한 치과 장비" class="philosophy-focus-main relative h-full w-full object-cover" />
-          </div>
-          <div class="p-7">
-            <h3 class="text-2xl font-semibold tracking-[-0.04em]">오래 가는 결과</h3>
-            <p class="mt-4 leading-7 text-neutral-600">당장의 변화보다 치료 후 안정성과 유지 관리까지 생각합니다.</p>
-          </div>
-        </article>
+          <ul class="mt-1 space-y-1.5 text-xs leading-5 text-neutral-600 md:hidden">
+            <li>경북대학교 치과대학 졸업</li>
+            <li>Columbia University 보철 · 임플란트 과정 수료</li>
+            <li>(전) NY Columbia Dental Clinic, Aesthetic & Orthodontic dentistry chief</li>
+            <li>(전) 연세제이교정치과 심미보철, 임플란트 담당의</li>
+            <li>대한심미치과학회 · 구강악안면임플란트학회 회원</li>
+          </ul>
+        </div>
       </div>
     </div>
-  </section>
-
-  <!-- General Care -->
-  <section id="general-care" class="soft-bg py-10 md:py-28">
+  </section></details>
+<details class="clinic-detail" id="general-care"><summary><span data-i18n="navGeneral">General Care</span></summary><section id="general-care-content" class="soft-bg py-10 md:py-28">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="flex min-h-[calc(100svh-152px)] flex-col justify-center md:hidden">
         <p class="mb-2 text-xs font-semibold tracking-[0.22em] text-neutral-500">CARE MENU</p>
@@ -441,10 +470,8 @@
         </article>
       </div>
     </div>
-  </section>
-
-  <!-- Signature Care -->
-  <section id="signature-care" class="signature-bg py-24 text-white md:py-28">
+  </section></details>
+<details class="clinic-detail" id="signature-care"><summary><span data-i18n="navSpecialty">Specialty Care</span></summary><section id="signature-care-content" class="signature-bg py-24 text-white md:py-28">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-end">
         <div>
@@ -479,50 +506,8 @@
         </article>
       </div>
     </div>
-  </section>
-
-  <!-- Doctor -->
-  <section id="doctor" class="bg-[#111827] py-8 text-white md:py-28">
-    <div class="mx-auto grid min-h-[calc(100svh-72px)] max-w-7xl items-center gap-4 px-5 md:min-h-0 md:gap-12 lg:grid-cols-[.85fr_1.15fr] lg:px-8">
-      <div>
-        <p class="mb-2 text-[11px] font-semibold tracking-[0.28em] text-white/38 md:mb-4 md:text-sm">DOCTOR</p>
-        <h2 class="text-[2.15rem] font-semibold leading-[1.08] md:text-6xl" data-i18n="doctorTitle">대표원장이<br />처음부터 끝까지</h2>
-        <p class="mt-7 hidden text-lg leading-8 text-white/68 md:block">
-          오랜 기간 한 자리에서 쌓은 진료 경험을 바탕으로, 환자에게 꼭 맞는 치료 방향을 제안합니다.
-        </p>
-        <p class="mt-20 hidden text-center text-sm italic leading-6 text-white/58" data-i18n="doctorEnglishCommunication"></p>
-      </div>
-      <div class="rounded-[1.65rem] bg-white p-3.5 text-neutral-950 shadow-2xl shadow-black/20 md:rounded-[2.4rem] md:p-8 md:shadow-none">
-        <div class="grid gap-2.5 md:grid-cols-[.85fr_1.15fr] md:items-center md:gap-8">
-          <div class="relative mx-auto aspect-[4/5] w-full max-w-[320px] overflow-hidden rounded-[1.1rem] bg-neutral-50 md:rounded-[1.8rem]">
-            <img src="doctor-profile.jpg?v=portrait2" alt="원장 이우주" width="1365" height="2048" class="absolute left-1/2 top-[-9%] h-auto w-[145%] max-w-none -translate-x-1/2" />
-          </div>
-          <div>
-            <p class="text-[10px] font-semibold tracking-[0.24em] text-neutral-400 md:text-sm">DIRECTOR</p>
-            <h3 class="mt-1 text-[1.7rem] font-semibold leading-none md:mt-3 md:text-4xl">이우주 원장</h3>
-            <p class="mt-1.5 text-sm font-medium text-neutral-700 md:mt-5 md:text-lg">통합치과전문의</p>
-            <ul class="mt-3 hidden space-y-1 text-[11px] leading-4 text-neutral-600 md:block md:mt-6 md:space-y-2.5 md:text-sm md:leading-6">
-              <li>경북대학교 치과대학 졸업</li>
-              <li>Columbia University 보철 · 임플란트 과정 수료</li>
-              <li>(전) NY Columbia Dental Clinic, Aesthetic & Orthodontic dentistry chief</li>
-              <li>(전) 연세제이교정치과 심미보철, 임플란트 담당의</li>
-              <li>대한심미치과학회 · 대한구강악안면임플란트학회 회원</li>
-            </ul>
-          </div>
-          <ul class="mt-1 space-y-1.5 text-xs leading-5 text-neutral-600 md:hidden">
-            <li>경북대학교 치과대학 졸업</li>
-            <li>Columbia University 보철 · 임플란트 과정 수료</li>
-            <li>(전) NY Columbia Dental Clinic, Aesthetic & Orthodontic dentistry chief</li>
-            <li>(전) 연세제이교정치과 심미보철, 임플란트 담당의</li>
-            <li>대한심미치과학회 · 구강악안면임플란트학회 회원</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Review -->
-  <section id="review" class="bg-white py-24 md:py-28">
+  </section></details>
+<details class="clinic-detail" id="review"><summary><span data-i18n="navReview">Reviews</span></summary><section id="review-content" class="bg-white py-24 md:py-28">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="grid gap-10 lg:grid-cols-[.78fr_1.22fr] lg:items-end">
         <div>
@@ -547,23 +532,8 @@
       </div>
 
     </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="bg-[#f7f5f1] px-5 py-20">
-    <div class="mx-auto max-w-6xl rounded-[2.6rem] bg-neutral-950 px-6 py-16 text-center text-white md:px-12 md:py-24">
-      <h2 class="text-4xl font-semibold tracking-[-0.055em] md:text-6xl">치료를 미루고 있다면,<br />먼저 정확히 상담받아보세요.</h2>
-      <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/68">
-        현재 상태와 가능한 선택지를 차분히 설명드리겠습니다.
-      </p>
-      <a href="https://naver.me/GbDLIRZB" target="_blank" class="mt-10 inline-flex rounded-full bg-[#03C75A] px-9 py-4 text-base font-semibold text-white shadow-lg transition hover:bg-[#02b350]">
-        네이버 예약하기
-      </a>
-    </div>
-  </section>
-
-  <!-- Location -->
-  <section id="location" class="bg-white py-20">
+  </section></details>
+<details class="clinic-detail" id="location"><summary><span data-i18n="navLocation">Location</span></summary><section id="location-content" class="bg-white py-20">
     <div class="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[.95fr_1.05fr] lg:px-8">
       <div>
         <p class="mb-4 text-sm font-semibold tracking-[0.24em] text-[#087b84]">LOCATION</p>
@@ -616,8 +586,17 @@
         </a>
       </div>
     </div>
-  </section>
-
+  </section><section class="bg-[#f7f5f1] px-5 py-20">
+    <div class="mx-auto max-w-6xl rounded-[2.6rem] bg-neutral-950 px-6 py-16 text-center text-white md:px-12 md:py-24">
+      <h2 class="text-4xl font-semibold tracking-[-0.055em] md:text-6xl">치료를 미루고 있다면,<br />먼저 정확히 상담받아보세요.</h2>
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/68">
+        현재 상태와 가능한 선택지를 차분히 설명드리겠습니다.
+      </p>
+      <a href="https://naver.me/GbDLIRZB" target="_blank" class="mt-10 inline-flex rounded-full bg-[#03C75A] px-9 py-4 text-base font-semibold text-white shadow-lg transition hover:bg-[#02b350]">
+        네이버 예약하기
+      </a>
+    </div>
+  </section></details></div></main>
   <footer class="border-t border-neutral-200 bg-white px-5 py-10 text-sm text-neutral-500">
     <div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 md:flex-row lg:px-8">
       <p>© 이우주치과. All rights reserved.</p>
@@ -1069,7 +1048,13 @@
       }
     };
 
+    Object.assign(translations.ko, {clinicMotto:"작은 차이까지 정밀하게 살피고, 환자의 이야기는 따뜻하게 듣습니다.",clinicExplore:"치과 둘러보기"});
+    Object.assign(translations.en, {clinicMotto:"We look closely at every detail and listen carefully to you.",clinicExplore:"Explore the clinic"});
+    Object.assign(translations.zh, {clinicMotto:"细致观察每一处细节，耐心倾听您的心声。",clinicExplore:"了解诊所"});
+    const languageSelect = document.querySelector(".clinic-bar select");
+    languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
     function setLanguage(lang) {
+      languageSelect.value = lang;
       const copy = translations[lang] || translations.ko;
       document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
       document.querySelectorAll("[data-i18n]").forEach((element) => {
@@ -1108,21 +1093,19 @@
       button.addEventListener("click", () => setLanguage(button.dataset.lang));
     });
 
-    const siteHeader = document.getElementById("site-header");
-    const lightHeaderSections = ["philosophy", "review", "location"]
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-    function updateHeaderTextTone() {
-      if (!siteHeader) return;
-      const isLightSection = lightHeaderSections.some((section) => {
-        const rect = section.getBoundingClientRect();
-        return rect.top <= 120 && rect.bottom > 120;
-      });
-      siteHeader.classList.toggle("light-section-header", isLightSection);
+    const panels = Array.from(document.querySelectorAll(".clinic-detail"));
+    function revealLinkedPanel() {
+      const panel = document.getElementById(location.hash.slice(1));
+      if (!panels.includes(panel)) return;
+      panel.open = true;
+      requestAnimationFrame(() => panel.scrollIntoView());
     }
-    window.addEventListener("scroll", updateHeaderTextTone, { passive: true });
-    window.addEventListener("hashchange", updateHeaderTextTone);
-    updateHeaderTextTone();
+    document.addEventListener("click", event => {
+      const link = event.target.closest("a[href^='#']");
+      if (link && link.hash === location.hash) revealLinkedPanel();
+    });
+    window.addEventListener("hashchange", revealLinkedPanel);
+    revealLinkedPanel();
 
     setLanguage(localStorage.getItem("leewoo-language") || "en");
   </script>
