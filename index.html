@@ -154,22 +154,22 @@
       opacity: 0.74;
     }
     .specialty-ortho {
-      background-image: url('ortho-care.jpg');
+      background-image: url('visuals/care-0.webp');
       background-size: 390% auto;
       background-position: 5% 44%;
     }
     .specialty-aesthetic {
-      background-image: url('aesthetic-care.jpg');
+      background-image: url('visuals/care-1.webp');
       background-size: 305% auto;
       background-position: 97% 46%;
     }
     .specialty-implant {
-      background-image: url('implant-care.jpg');
+      background-image: url('visuals/care-2.webp');
       background-size: 305% auto;
       background-position: 2% 44%;
     }
     .specialty-tmj {
-      background-image: url('tmj-care.jpg');
+      background-image: url('visuals/care-3.webp');
       background-size: 305% auto;
       background-position: 50% 44%;
     }
@@ -221,6 +221,16 @@
     .clinic-detail summary:hover {background:#f6f8f4}
     @media(max-width:700px){.clinic-stage{grid-template-columns:1fr;padding-block:42px 22px;gap:22px}.clinic-stage h1{font-size:clamp(54px,12vw,76px)}.clinic-stage p{margin:14px 0 6px}.clinic-photo{aspect-ratio:3.4;border-radius:3px}.clinic-bar .clinic-inner{gap:10px;height:56px}}
 
+      .clinic-bar img {height:52px;max-width:46vw}
+    .clinic-bar .clinic-inner {height:72px}
+    .clinic-photo {object-position:right center;border-radius:48% 48% 4px 4px}
+    .smile-portrait {width:100%;height:auto;display:block;align-self:center;border-radius:24px}
+    .philosophy-image,.philosophy-focus-main {filter:none;transform:none;object-position:center}
+    .philosophy-image-wrap {height:auto;aspect-ratio:1.35}
+    .philosophy-image-wrap::after,.specialty-image-wrap::after {display:none}
+    .specialty-focus {background-size:cover;background-position:center;filter:none}
+    .general-care-image {filter:none}
+    @media(max-width:700px){.clinic-bar img{height:44px}.clinic-bar .clinic-inner{height:62px}.clinic-photo{aspect-ratio:2;object-position:100% 42%;border-radius:4px}.smile-portrait{border-radius:14px}}
   </style>
 </head>
 <body class="bg-[#f7f5f1] text-[#171717] antialiased">
@@ -237,13 +247,12 @@
             치과 치료는 한 번의 선택이 오래 남습니다. 이우주치과는 환자가 이해할 수 있는 설명, 치료 전후의 명확한 기준, 장기적인 유지까지 고려한 진료를 중요하게 생각합니다.
           </p>
         </div>
-        <div class="philosophy-visual min-h-[320px] overflow-hidden rounded-[2rem] shadow-xl shadow-black/10">
-        </div>
+        <img class="smile-portrait" src="visuals/smile.webp" width="1200" height="900" loading="lazy" alt="미소 짓는 아이" />
       </div>
       <div class="mt-12 grid gap-6 md:grid-cols-3">
         <article class="overflow-hidden rounded-[1.6rem] bg-white shadow-sm ring-1 ring-black/5">
           <div class="philosophy-image-wrap relative h-56 overflow-hidden bg-[#eef4f2]">
-            <img src="diagnosis.jpg" alt="정직한 진단을 상징하는 치과 진단 도구" class="philosophy-image h-full w-full object-cover" />
+            <img src="visuals/standard-0.webp" alt="정직한 진단을 상징하는 치과 진단 도구" class="philosophy-image h-full w-full object-cover" />
           </div>
           <div class="p-7">
             <h3 class="text-2xl font-semibold tracking-[-0.04em]">정직한 진단</h3>
@@ -252,8 +261,8 @@
         </article>
         <article class="overflow-hidden rounded-[1.6rem] bg-white shadow-sm ring-1 ring-black/5">
           <div class="philosophy-image-wrap relative h-56 overflow-hidden bg-[#f3f1ea]">
-            <img src="aesthetic-guide.jpg" alt="" class="philosophy-focus-bg absolute inset-0 h-full w-full object-cover object-bottom" />
-            <img src="aesthetic-guide.jpg" alt="섬세한 심미 기준을 상징하는 치아 색상 샘플" class="philosophy-focus-main relative h-full w-full object-cover" />
+            <img src="visuals/standard-1.webp" alt="" class="philosophy-focus-bg absolute inset-0 h-full w-full object-cover object-bottom" />
+            <img src="visuals/standard-1.webp" alt="섬세한 심미 기준을 상징하는 치아 색상 샘플" class="philosophy-focus-main relative h-full w-full object-cover" />
           </div>
           <div class="p-7">
             <h3 class="text-2xl font-semibold tracking-[-0.04em]">섬세한 심미 기준</h3>
@@ -262,8 +271,8 @@
         </article>
         <article class="overflow-hidden rounded-[1.6rem] bg-white shadow-sm ring-1 ring-black/5">
           <div class="philosophy-image-wrap relative h-56 overflow-hidden bg-[#ece8df]">
-            <img src="precision.jpg" alt="" class="philosophy-focus-bg absolute inset-0 h-full w-full object-cover object-bottom" />
-            <img src="precision.jpg" alt="오래 가는 결과를 위한 정밀한 치과 장비" class="philosophy-focus-main relative h-full w-full object-cover" />
+            <img src="visuals/standard-2.webp" alt="" class="philosophy-focus-bg absolute inset-0 h-full w-full object-cover object-bottom" />
+            <img src="visuals/standard-2.webp" alt="오래 가는 결과를 위한 정밀한 치과 장비" class="philosophy-focus-main relative h-full w-full object-cover" />
           </div>
           <div class="p-7">
             <h3 class="text-2xl font-semibold tracking-[-0.04em]">오래 가는 결과</h3>
@@ -434,7 +443,7 @@
       <div class="hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-4">
         <article class="overflow-hidden rounded-[2rem] bg-white shadow-sm ring-1 ring-black/5">
           <div class="specialty-image-wrap relative h-52 overflow-hidden bg-white">
-            <img src="general-ortho.jpg" alt="교정치료" class="general-care-image h-full w-full object-cover" />
+            <img src="visuals/care-0.webp" alt="교정치료" class="general-care-image h-full w-full object-cover" />
           </div>
           <div class="p-8">
             <h3 class="text-2xl font-semibold tracking-[-0.04em]">교정치료</h3>
@@ -443,7 +452,7 @@
         </article>
         <article class="overflow-hidden rounded-[2rem] bg-white shadow-sm ring-1 ring-black/5">
           <div class="specialty-image-wrap relative h-52 overflow-hidden bg-white">
-            <img src="general-aesthetic.jpg" alt="심미보철" class="general-care-image h-full w-full object-cover" />
+            <img src="visuals/care-1.webp" alt="심미보철" class="general-care-image h-full w-full object-cover" />
           </div>
           <div class="p-8">
             <h3 class="text-2xl font-semibold tracking-[-0.04em]">심미보철</h3>
@@ -452,7 +461,7 @@
         </article>
         <article class="overflow-hidden rounded-[2rem] bg-white shadow-sm ring-1 ring-black/5">
           <div class="specialty-image-wrap relative h-52 overflow-hidden bg-white">
-            <img src="general-implant.jpg" alt="임플란트" class="general-care-image h-full w-full object-cover" />
+            <img src="visuals/care-2.webp" alt="임플란트" class="general-care-image h-full w-full object-cover" />
           </div>
           <div class="p-8">
             <h3 class="text-2xl font-semibold tracking-[-0.04em]">임플란트</h3>
@@ -461,7 +470,7 @@
         </article>
         <article class="overflow-hidden rounded-[2rem] bg-white shadow-sm ring-1 ring-black/5">
           <div class="specialty-image-wrap relative h-52 overflow-hidden bg-white">
-            <img src="general-tmj.jpg" alt="턱관절" class="general-care-image h-full w-full object-cover" />
+            <img src="visuals/care-3.webp" alt="턱관절" class="general-care-image h-full w-full object-cover" />
           </div>
           <div class="p-8">
             <h3 class="text-2xl font-semibold tracking-[-0.04em]">턱관절</h3>
