@@ -237,8 +237,7 @@
     #clinic-welcome[hidden] {display:none}
     .welcome-paper {position:absolute;inset:0;background:#faf9f5}
     .welcome-lockup {position:relative;text-align:center}
-    .welcome-logo {display:block;width:min(70vw,450px);height:auto;transform-origin:top left;mix-blend-mode:multiply}
-    .welcome-name {margin:16px 0 0;font:600 clamp(20px,3vw,32px)/1.4 system-ui,sans-serif;letter-spacing:.12em;color:#203e38}
+    .welcome-logo {display:block;width:min(86vw,630px);height:auto;transform-origin:top left;mix-blend-mode:multiply}
     html.welcoming .clinic-bar img {visibility:hidden}
 </style>
 </head>
@@ -247,7 +246,7 @@
   <header class="clinic-bar"><div class="clinic-inner">
 <a href="#home"><img src="logo.png" alt="이우주치과"></a><a class="clinic-book" href="https://naver.me/GbDLIRZB" data-i18n="bookShort">Book Appointment</a><select aria-label="Language"><option value="en">EN</option><option value="ko">한국어</option><option value="zh">中文</option></select></div></header>
 <div id="clinic-welcome" hidden aria-hidden="true"><div class="welcome-paper"></div>
-  <div class="welcome-lockup"><img class="welcome-logo" src="logo.png" width="634" height="199" alt=""><p class="welcome-name" lang="ko">이우주치과</p></div>
+  <div class="welcome-lockup"><img class="welcome-logo" src="logo.png" width="634" height="199" alt=""></div>
 </div>
 <script>
 (() => {
@@ -255,11 +254,10 @@
   const target = document.querySelector('.clinic-bar img');
   if (!target || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches || !panel.animate) return;
   try {
-    if (sessionStorage.getItem('clinic-welcome-seen')) return;
-    sessionStorage.setItem('clinic-welcome-seen', '1');
+    if (sessionStorage.getItem('clinic-welcome-seen-v2')) return;
+    sessionStorage.setItem('clinic-welcome-seen-v2', '1');
   } catch {}
   const logo = panel.querySelector('.welcome-logo');
-  const name = panel.querySelector('.welcome-name');
   const paper = panel.querySelector('.welcome-paper');
   let timer;
   function finish() {
@@ -272,19 +270,17 @@
   document.documentElement.classList.add('welcoming');
   panel.onclick = finish;
   for (const event of ['keydown','resize','pagehide']) window.addEventListener(event, finish);
-  timer = setTimeout(finish, 3200);
+  timer = setTimeout(finish, 8000);
   async function play() {
     try {
       await logo.decode();
       if (panel.hidden) return;
-      logo.animate([{opacity:0},{opacity:1}], {duration:300});
-      name.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}], {duration:330,delay:180,fill:'backwards'});
-      await new Promise(resolve => setTimeout(resolve, 1450));
+      await logo.animate([{opacity:0},{opacity:1}], {duration:300}).finished;
+      await new Promise(resolve => setTimeout(resolve, 3000));
       if (panel.hidden) return;
       const from = logo.getBoundingClientRect(), to = target.getBoundingClientRect();
       if (!from.width || !to.width) return;
       const motion = {duration:650,easing:'cubic-bezier(.42,0,.18,1)',fill:'forwards'};
-      name.animate([{opacity:1},{opacity:0}], {duration:160,fill:'forwards'});
       paper.animate([{opacity:1},{opacity:0}], motion);
       await logo.animate([{transform:'none'},{transform:
         'translate('+(to.left-from.left)+'px,'+(to.top-from.top)+'px) scale('+to.width/from.width+','+to.height/from.height+')'
