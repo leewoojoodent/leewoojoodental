@@ -248,6 +248,11 @@
     .welcome-paper {position:absolute;inset:0;background:#faf9f5}
     .welcome-lockup {position:relative;text-align:center}
     .welcome-logo {display:block;width:min(94vw,860px);height:auto;opacity:0;transform-origin:top left}
+    /* Match the actual visible SVG bounds during the intro handoff. */
+    .clinic-bar a[href="#home"] {display:block;flex:none;width:min(165.67px,46vw)}
+    .clinic-bar a[href="#home"] img {display:block;width:100%;max-width:100%;height:auto;aspect-ratio:634/199}
+    @media(max-width:700px){.clinic-bar a[href="#home"]{width:min(140.18px,36vw)}}
+    html {scrollbar-gutter:stable}
     html.welcoming .clinic-bar img {visibility:hidden}
 </style>
 </head>
@@ -269,10 +274,13 @@
   const logo = panel.querySelector('.welcome-logo');
   const paper = panel.querySelector('.welcome-paper');
   let timer;
+  const introAnimations = [];
   function finish() {
     clearTimeout(timer);
-    document.documentElement.classList.remove('welcoming');
     panel.hidden = true;
+    target.style.removeProperty('opacity');
+    document.documentElement.classList.remove('welcoming');
+    for (const animation of introAnimations) animation.cancel();
     for (const event of ['keydown','pagehide','resize']) window.removeEventListener(event, finish);
   }
   panel.hidden = false;
@@ -292,20 +300,35 @@
       fade.cancel();
       await new Promise(resolve => setTimeout(resolve, 4000));
       if (panel.hidden) return;
+      if (document.readyState === 'loading') {
+        await new Promise(resolve => document.addEventListener('DOMContentLoaded',resolve,{once:true}));
+      }
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (panel.hidden) return;
       const from = logo.getBoundingClientRect(), to = target.getBoundingClientRect();
       if (!from.width || !to.width) return;
-      const motion = {duration:1000,easing:'cubic-bezier(.42,0,.18,1)',fill:'both'};
-      window.addEventListener('resize', finish, {once:true});
+      // Freeze the moving layer at its measured start position; keep the header hidden
+      // until both copies have exactly the same position and size.
+      Object.assign(logo.style,{position:'fixed',left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px'});
       const destination = 'translate('+(to.left-from.left)+'px,'+(to.top-from.top)+'px) scale('+to.width/from.width+','+to.height/from.height+')';
-      const headerFade = target.animate([{opacity:0},{opacity:1}],{duration:400,delay:600,easing:'ease-in-out',fill:'both'});
+      const motion = {duration:800,easing:'cubic-bezier(.42,0,.18,1)',fill:'both'};
+      const paperFade = paper.animate([{opacity:1},{opacity:0}],{duration:1000,easing:'ease-in-out',fill:'both'});
+      const move = logo.animate([{transform:'none',opacity:1},{transform:destination,opacity:.65}],motion);
+      introAnimations.push(paperFade,move);
+      await move.finished;
+      if (panel.hidden) return;
+      // Set the final transform explicitly before cancelling the movement animation.
+      logo.style.transform = destination;
+      logo.style.opacity = '.65';
+      move.cancel();
+      target.style.opacity = '0';
       document.documentElement.classList.remove('welcoming');
-      const paperFade = paper.animate([{opacity:1},{opacity:0}],motion);
-      const logoFade = logo.animate([
-        {transform:'none',opacity:1},
-        {transform:destination,opacity:0}
-      ],motion);
+      const handoff = {duration:250,easing:'ease-in-out',fill:'both'};
+      const headerFade = target.animate([{opacity:0},{opacity:1}],handoff);
+      const logoFade = logo.animate([{opacity:.65},{opacity:0}],handoff);
+      introAnimations.push(headerFade,logoFade);
       await Promise.all([logoFade.finished,paperFade.finished,headerFade.finished]);
-      headerFade.cancel();
+      target.style.opacity = '1';
     } finally { finish(); }
   }
   play().catch(finish);
