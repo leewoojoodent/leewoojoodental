@@ -193,11 +193,6 @@
       .desktop-hero-title { display: block; }
       .mobile-hero-title { display: none; }
     }
-    @media (max-width: 767px) {
-      #general-care {
-        min-height: 100svh;
-      }
-    }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(24px); }
       to { opacity: 1; transform: translateY(0); }
@@ -286,7 +281,7 @@
       if (panel.hidden) return;
       logo.style.opacity = '1';
       fade.cancel();
-      await new Promise(resolve => setTimeout(resolve, 5000));
+      await new Promise(resolve => setTimeout(resolve, 4000));
       if (panel.hidden) return;
       const from = logo.getBoundingClientRect(), to = target.getBoundingClientRect();
       if (!from.width || !to.width) return;
@@ -296,6 +291,14 @@
       await logo.animate([{transform:'none'},{transform:
         'translate('+(to.left-from.left)+'px,'+(to.top-from.top)+'px) scale('+to.width/from.width+','+to.height/from.height+')'
       }],motion).finished;
+      if (panel.hidden) return;
+      const dissolve = {duration:200,easing:'ease-in-out',fill:'both'};
+      // Crossfade the moving logo into the real header logo at the same position.
+      const headerFade = target.animate([{opacity:0},{opacity:1}],dissolve);
+      document.documentElement.classList.remove('welcoming');
+      const introFade = logo.animate([{opacity:1},{opacity:0}],dissolve);
+      await Promise.all([introFade.finished,headerFade.finished]);
+      headerFade.cancel();
     } finally { finish(); }
   }
   play().catch(finish);
@@ -455,9 +458,9 @@
       </div>
     </div>
   </section></details>
-<details class="clinic-detail" id="general-care"><summary><span data-i18n="navGeneral">General Care</span></summary><section id="general-care-content" class="soft-bg py-10 md:py-28">
+<details class="clinic-detail" id="general-care"><summary><span data-i18n="navGeneral">General Care</span></summary><section id="general-care-content" class="soft-bg py-6 md:py-28">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
-      <div class="flex min-h-[calc(100svh-152px)] flex-col justify-center md:hidden">
+      <div class="flex flex-col md:hidden">
         <p class="mb-2 text-xs font-semibold tracking-[0.22em] text-neutral-500">CARE MENU</p>
         <h2 class="text-[1.7rem] font-semibold leading-tight text-neutral-950">진료 분야를 한눈에 보기</h2>
         <p class="mt-2 text-sm leading-6 text-neutral-600">
