@@ -232,12 +232,68 @@
     .general-care-image {filter:none}
     @media(max-width:700px){.clinic-bar img{height:44px}.clinic-bar .clinic-inner{height:62px}.clinic-photo{aspect-ratio:2;object-position:100% 42%;border-radius:4px}.smile-portrait{border-radius:14px}}
     html:not([lang="en"]) #english-articles { display: none; }
-  </style>
+  
+    #clinic-welcome {position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer}
+    #clinic-welcome[hidden] {display:none}
+    .welcome-paper {position:absolute;inset:0;background:#faf9f5}
+    .welcome-lockup {position:relative;text-align:center}
+    .welcome-logo {display:block;width:min(70vw,450px);height:auto;transform-origin:top left;mix-blend-mode:multiply}
+    .welcome-name {margin:16px 0 0;font:600 clamp(20px,3vw,32px)/1.4 system-ui,sans-serif;letter-spacing:.12em;color:#203e38}
+    html.welcoming .clinic-bar img {visibility:hidden}
+</style>
 </head>
 <body class="bg-[#f7f5f1] text-[#171717] antialiased">
   <!-- Header -->
   <header class="clinic-bar"><div class="clinic-inner">
 <a href="#home"><img src="logo.png" alt="이우주치과"></a><a class="clinic-book" href="https://naver.me/GbDLIRZB" data-i18n="bookShort">Book Appointment</a><select aria-label="Language"><option value="en">EN</option><option value="ko">한국어</option><option value="zh">中文</option></select></div></header>
+<div id="clinic-welcome" hidden aria-hidden="true"><div class="welcome-paper"></div>
+  <div class="welcome-lockup"><img class="welcome-logo" src="logo.png" width="634" height="199" alt=""><p class="welcome-name" lang="ko">이우주치과</p></div>
+</div>
+<script>
+(() => {
+  const panel = document.getElementById('clinic-welcome');
+  const target = document.querySelector('.clinic-bar img');
+  if (!target || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches || !panel.animate) return;
+  try {
+    if (sessionStorage.getItem('clinic-welcome-seen')) return;
+    sessionStorage.setItem('clinic-welcome-seen', '1');
+  } catch {}
+  const logo = panel.querySelector('.welcome-logo');
+  const name = panel.querySelector('.welcome-name');
+  const paper = panel.querySelector('.welcome-paper');
+  let timer;
+  function finish() {
+    clearTimeout(timer);
+    document.documentElement.classList.remove('welcoming');
+    panel.hidden = true;
+    for (const event of ['keydown','resize','pagehide']) window.removeEventListener(event, finish);
+  }
+  panel.hidden = false;
+  document.documentElement.classList.add('welcoming');
+  panel.onclick = finish;
+  for (const event of ['keydown','resize','pagehide']) window.addEventListener(event, finish);
+  timer = setTimeout(finish, 3200);
+  async function play() {
+    try {
+      await logo.decode();
+      if (panel.hidden) return;
+      logo.animate([{opacity:0},{opacity:1}], {duration:300});
+      name.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}], {duration:330,delay:180,fill:'backwards'});
+      await new Promise(resolve => setTimeout(resolve, 1450));
+      if (panel.hidden) return;
+      const from = logo.getBoundingClientRect(), to = target.getBoundingClientRect();
+      if (!from.width || !to.width) return;
+      const motion = {duration:650,easing:'cubic-bezier(.42,0,.18,1)',fill:'forwards'};
+      name.animate([{opacity:1},{opacity:0}], {duration:160,fill:'forwards'});
+      paper.animate([{opacity:1},{opacity:0}], motion);
+      await logo.animate([{transform:'none'},{transform:
+        'translate('+(to.left-from.left)+'px,'+(to.top-from.top)+'px) scale('+to.width/from.width+','+to.height/from.height+')'
+      }],motion).finished;
+    } finally { finish(); }
+  }
+  play().catch(finish);
+})();
+</script>
 <main><section id="home" class="clinic-intro"><div class="clinic-inner clinic-stage"><div><h1 lang="en">Precision<br><em>and Empathy</em></h1><p data-i18n="clinicMotto">A precise eye for detail. A warm ear for your concerns.</p><a href="#explore"><span data-i18n="clinicExplore">Explore the clinic</span> ↓</a></div><img class="clinic-photo" src="intro-hero.jpg.png" alt=""></div></section><div id="explore"><details class="clinic-detail" id="philosophy"><summary><span data-i18n="navPhilosophy">Philosophy</span></summary><section id="philosophy-content" class="bg-white py-24 md:py-28">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-end">
