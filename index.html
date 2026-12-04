@@ -237,7 +237,7 @@
     #clinic-welcome[hidden] {display:none}
     .welcome-paper {position:absolute;inset:0;background:#faf9f5}
     .welcome-lockup {position:relative;text-align:center}
-    .welcome-logo {display:block;width:min(86vw,630px);height:auto;transform-origin:top left;mix-blend-mode:multiply}
+    .welcome-logo {display:block;width:min(94vw,860px);height:auto;transform-origin:top left;mix-blend-mode:multiply}
     html.welcoming .clinic-bar img {visibility:hidden}
 </style>
 </head>
@@ -254,8 +254,8 @@
   const target = document.querySelector('.clinic-bar img');
   if (!target || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches || !panel.animate) return;
   try {
-    if (sessionStorage.getItem('clinic-welcome-seen-v2')) return;
-    sessionStorage.setItem('clinic-welcome-seen-v2', '1');
+    if (sessionStorage.getItem('clinic-welcome-seen-v3')) return;
+    sessionStorage.setItem('clinic-welcome-seen-v3', '1');
   } catch {}
   const logo = panel.querySelector('.welcome-logo');
   const paper = panel.querySelector('.welcome-paper');
@@ -275,8 +275,9 @@
     try {
       await logo.decode();
       if (panel.hidden) return;
+      clearTimeout(timer);
       await logo.animate([{opacity:0},{opacity:1}], {duration:300}).finished;
-      await new Promise(resolve => setTimeout(resolve, 3000));
+      await new Promise(resolve => setTimeout(resolve, 5000));
       if (panel.hidden) return;
       const from = logo.getBoundingClientRect(), to = target.getBoundingClientRect();
       if (!from.width || !to.width) return;
