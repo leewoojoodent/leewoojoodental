@@ -233,6 +233,15 @@
     .general-care-image {filter:none}
     @media(max-width:700px){.clinic-bar img{height:44px}.clinic-bar .clinic-inner{height:62px}.clinic-photo{aspect-ratio:2;object-position:100% 42%;border-radius:4px}.smile-portrait{border-radius:14px}}
     html:not([lang="en"]) #english-articles { display: none; }
+
+    /* Hero photographs: retain the original frame and its responsive crop. */
+    .clinic-photo-slideshow {position:relative;overflow:hidden;isolation:isolate}
+    .clinic-photo-slide {position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:inherit;opacity:1}
+    .clinic-photo-slide[hidden] {display:none}
+    .clinic-photo-slide.clinic-photo-extra {object-position:var(--slide-position,50% 50%)}
+    @media (max-width:700px) {
+      .clinic-photo-slide.clinic-photo-extra {object-position:var(--slide-mobile-position,50% 55%)}
+    }
   
     #clinic-welcome {position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer}
     #clinic-welcome[hidden] {display:none}
@@ -304,7 +313,82 @@
   play().catch(finish);
 })();
 </script>
-<main><section id="home" class="clinic-intro"><div class="clinic-inner clinic-stage"><div><h1 lang="en">Precision<br><em>and Empathy</em></h1><p data-i18n="clinicMotto">A precise eye for detail. A warm ear for your concerns.</p><a href="#explore"><span data-i18n="clinicExplore">Explore the clinic</span> ↓</a></div><img class="clinic-photo" src="intro-hero.jpg.png" alt=""></div></section><div id="explore"><details class="clinic-detail" id="philosophy"><summary><span data-i18n="navPhilosophy">Philosophy</span></summary><section id="philosophy-content" class="bg-white py-24 md:py-28">
+<main><section id="home" class="clinic-intro"><div class="clinic-inner clinic-stage"><div><h1 lang="en">Precision<br><em>and Empathy</em></h1><p data-i18n="clinicMotto">A precise eye for detail. A warm ear for your concerns.</p><a href="#explore"><span data-i18n="clinicExplore">Explore the clinic</span> ↓</a></div><div class="clinic-photo clinic-photo-slideshow">
+      <img class="clinic-photo-slide" src="intro-hero.jpg.png" alt="" fetchpriority="high">
+      <img class="clinic-photo-slide" alt="" hidden>
+    </div></div></section>
+<script>
+(() => {
+  const frame = document.querySelector('.clinic-photo-slideshow');
+  if (!frame || !Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const slides = [
+    {src:'intro-hero.jpg.png'},
+    {src:'clinic-slide-hallway.webp', position:'50% 55%', mobile:'50% 48%'},
+    {src:'clinic-slide-reception.webp', position:'50% 60%', mobile:'50% 59%'},
+    {src:'clinic-slide-lounge.webp', position:'50% 55%', mobile:'50% 65%'},
+    {src:'clinic-slide-precision-room.webp', position:'50% 58%', mobile:'50% 60%'},
+    {src:'clinic-slide-treatment-room.webp', position:'50% 59%', mobile:'50% 63%'}
+  ];
+  let front = frame.children[0], back = frame.children[1], index = 0;
+  let timer, stopped = false, paused = false, running = false;
+  const unavailable = new Set();
+  const interval = 3000, fadeDuration = 750;
+  function schedule(delay = interval) {
+    clearTimeout(timer);
+    if (!stopped && !paused && !document.hidden) timer = setTimeout(advance, delay);
+  }
+  async function advance() {
+    if (running || stopped || paused || document.hidden) return;
+    running = true;
+    try {
+      for (let step = 1; step < slides.length; step++) {
+        const next = (index + step) % slides.length;
+        if (unavailable.has(next)) continue;
+        const data = slides[next];
+        back.hidden = true;
+        back.src = data.src;
+        try { await back.decode(); } catch { unavailable.add(next); continue; }
+        if (stopped || paused || document.hidden) return;
+        back.classList.toggle('clinic-photo-extra', next !== 0);
+        back.style.setProperty('--slide-position',data.position || '50% 50%');
+        back.style.setProperty('--slide-mobile-position',data.mobile || '50% 55%');
+        front.style.zIndex = '0';
+        back.style.zIndex = '1';
+        back.style.opacity = '0';
+        back.hidden = false;
+        const fade = back.animate([{opacity:0},{opacity:1}],{duration:fadeDuration,easing:'ease-in-out',fill:'both'});
+        await fade.finished;
+        back.style.opacity = '1';
+        fade.cancel();
+        front.hidden = true;
+        [front,back] = [back,front];
+        index = next;
+        schedule(interval - fadeDuration);
+        return;
+      }
+      // No additional images available: keep the original photograph visible.
+      stopped = true;
+    } finally {
+      running = false;
+    }
+  }
+  frame.addEventListener('mouseenter', () => {paused = true; clearTimeout(timer);});
+  frame.addEventListener('mouseleave', () => {paused = false; if(!running) schedule();});
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearTimeout(timer);
+    else if(!running) schedule();
+  });
+  // The first photo must remain visible for three seconds after the logo intro.
+  const intro = document.getElementById('clinic-welcome');
+  if (intro && !intro.hidden) {
+    const observer = new MutationObserver(() => {
+      if (intro.hidden) {observer.disconnect(); schedule();}
+    });
+    observer.observe(intro,{attributes:true,attributeFilter:['hidden']});
+  } else schedule();
+})();
+</script>
+<div id="explore"><details class="clinic-detail" id="philosophy"><summary><span data-i18n="navPhilosophy">Philosophy</span></summary><section id="philosophy-content" class="bg-white py-24 md:py-28">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-end">
         <div class="max-w-3xl">
