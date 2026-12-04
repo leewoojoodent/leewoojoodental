@@ -226,6 +226,10 @@
     .clinic-bar .clinic-inner {height:72px}
     .clinic-photo {object-position:right center;border-radius:48% 48% 4px 4px}
     .smile-portrait {width:100%;max-width:520px;height:auto;aspect-ratio:10/11;object-fit:cover;object-position:51% top;display:block;align-self:center;justify-self:center;border-radius:24px}
+    .philosophy-accent {color:#087780}
+    html[lang="en"] #philosophy-content h2 {font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em}
+    html[lang="en"] .philosophy-accent {font-style:italic}
+    #philosophy-content h2 {line-height:1.2;overflow-wrap:break-word;word-break:keep-all}
     .philosophy-image,.philosophy-focus-main {filter:none;transform:none;object-position:center}
     .philosophy-image-wrap {height:auto;aspect-ratio:1.35}
     .philosophy-image-wrap::after,.specialty-image-wrap::after {display:none}
@@ -431,11 +435,9 @@
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-end">
         <div class="max-w-3xl">
-          <p class="mb-4 text-sm font-semibold tracking-[0.24em] text-[#087b84]">OUR STANDARD</p>
-          <h2 class="text-4xl font-semibold tracking-[-0.055em] text-neutral-950 md:text-6xl" data-i18n="philosophyTitle">과장하지 않고,<br />필요한 치료를 정확하게</h2>
-          <p class="mt-7 text-lg leading-8 text-neutral-600">
-            치과 치료는 한 번의 선택이 오래 남습니다. 이우주치과는 환자가 이해할 수 있는 설명, 치료 전후의 명확한 기준, 장기적인 유지까지 고려한 진료를 중요하게 생각합니다.
-          </p>
+          <p class="mb-4 text-sm font-semibold tracking-[0.24em] text-[#087b84]" data-i18n="philosophyLabel">OUR PHILOSOPHY</p>
+          <h2 class="text-4xl font-semibold tracking-[-0.055em] text-[#503921] md:text-6xl" data-i18n="philosophyTitle">Precision in Care,<br /><span class="philosophy-accent">Tailored to You.</span></h2>
+          <p class="mt-7 text-lg leading-8 text-neutral-600" data-i18n="philosophyDesc">Not every patient needs the same treatment. Through precise diagnosis, we seek to understand each patient's condition and circumstances, and recommend care tailored to their needs.</p>
         </div>
         <img class="smile-portrait" src="visuals/smile.webp" width="1200" height="900" loading="lazy" alt="미소 짓는 아이" />
       </div>
@@ -835,7 +837,9 @@
         bookLong: "네이버 예약하기",
         viewCare: "진료 분야 보기",
         doctorProfileButton: "의료진 약력",
-        philosophyTitle: "과장하지 않고,<br />필요한 치료를 정확하게",
+        philosophyLabel: "우리의 진료 철학",
+        philosophyTitle: '정확하고 꼭 필요한 진료,<br /><span class="philosophy-accent">당신의 상황에 맞추어.</span>',
+        philosophyDesc: "모든 환자에게 같은 치료가 필요한 것은 아닙니다. 정밀한 진단을 바탕으로 환자의 상태와 상황을 깊이 이해하고, 그에 맞는 치료를 제안합니다.",
         generalTitle: "기본 진료도<br />기준 있게 봅니다",
         specialtyTitle: "이우주치과의<br />전문진료",
         doctorTitle: "대표원장이<br />처음부터 끝까지",
@@ -861,7 +865,9 @@
         bookLong: "Book an Appointment",
         viewCare: "View Treatments",
         doctorProfileButton: "Meet the Dentist",
-        philosophyTitle: "Precision treatment<br />for your best smile",
+        philosophyLabel: "OUR PHILOSOPHY",
+        philosophyTitle: 'Precision in Care,<br /><span class="philosophy-accent">Tailored to You.</span>',
+        philosophyDesc: "Not every patient needs the same treatment. Through precise diagnosis, we seek to understand each patient's condition and circumstances, and recommend care tailored to their needs.",
         generalTitle: "General care<br />with clear standards",
         specialtyTitle: "Signature care<br />at Lee Woo Joo Dental",
         doctorTitle: "Led by one director<br />from start to finish",
@@ -887,7 +893,9 @@
         bookLong: "Naver预约",
         viewCare: "查看诊疗项目",
         doctorProfileButton: "医生履历",
-        philosophyTitle: "不夸大<br />准确提供所需治疗",
+        philosophyLabel: "我们的诊疗理念",
+        philosophyTitle: '精准且必要的诊疗，<br /><span class="philosophy-accent">为您的实际情况量身定制。</span>',
+        philosophyDesc: "并非每位患者都需要相同的治疗。我们以精准诊断为基础，深入了解患者的口腔状况和实际情况，并提出适合其需求的治疗建议。",
         generalTitle: "基础诊疗<br />也有清晰标准",
         specialtyTitle: "Lee Woo Joo牙科的<br />特色诊疗",
         doctorTitle: "院长亲自负责<br />从开始到结束",
