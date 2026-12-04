@@ -294,19 +294,17 @@
       if (panel.hidden) return;
       const from = logo.getBoundingClientRect(), to = target.getBoundingClientRect();
       if (!from.width || !to.width) return;
-      const motion = {duration:650,easing:'cubic-bezier(.42,0,.18,1)',fill:'forwards'};
+      const motion = {duration:1000,easing:'cubic-bezier(.42,0,.18,1)',fill:'both'};
       window.addEventListener('resize', finish, {once:true});
-      paper.animate([{opacity:1},{opacity:0}], motion);
-      await logo.animate([{transform:'none'},{transform:
-        'translate('+(to.left-from.left)+'px,'+(to.top-from.top)+'px) scale('+to.width/from.width+','+to.height/from.height+')'
-      }],motion).finished;
-      if (panel.hidden) return;
-      const dissolve = {duration:200,easing:'ease-in-out',fill:'both'};
-      // Crossfade the moving logo into the real header logo at the same position.
-      const headerFade = target.animate([{opacity:0},{opacity:1}],dissolve);
+      const destination = 'translate('+(to.left-from.left)+'px,'+(to.top-from.top)+'px) scale('+to.width/from.width+','+to.height/from.height+')';
+      const headerFade = target.animate([{opacity:0},{opacity:1}],{duration:400,delay:600,easing:'ease-in-out',fill:'both'});
       document.documentElement.classList.remove('welcoming');
-      const introFade = logo.animate([{opacity:1},{opacity:0}],dissolve);
-      await Promise.all([introFade.finished,headerFade.finished]);
+      const paperFade = paper.animate([{opacity:1},{opacity:0}],motion);
+      const logoFade = logo.animate([
+        {transform:'none',opacity:1},
+        {transform:destination,opacity:0}
+      ],motion);
+      await Promise.all([logoFade.finished,paperFade.finished,headerFade.finished]);
       headerFade.cancel();
     } finally { finish(); }
   }
@@ -329,63 +327,81 @@
     {src:'clinic-slide-precision-room.webp', position:'50% 58%', mobile:'50% 60%'},
     {src:'clinic-slide-treatment-room.webp', position:'50% 59%', mobile:'50% 63%'}
   ];
+  // Use the uploaded clinic photos when present; until then use existing clinic photographs.
+  const fallback = [
+    {src:'desk-bg.jpg',position:'56% 50%',mobile:'58% 50%'},
+    {src:'precision.jpg',position:'50% 50%',mobile:'50% 45%'}
+  ];
   let front = frame.children[0], back = frame.children[1], index = 0;
-  let timer, stopped = false, paused = false, running = false;
-  const unavailable = new Set();
+  let timer, running = false, started = false, active = [slides[0]];
   const interval = 3000, fadeDuration = 750;
+  const check = async data => {
+    const image = new Image();
+    image.src = data.src;
+    try { await image.decode(); return data; } catch { return null; }
+  };
+  const loadPhotos = async () => {
+    const uploaded = (await Promise.all(slides.slice(1).map(check))).filter(Boolean);
+    const additional = uploaded.length ? uploaded : (await Promise.all(fallback.map(check))).filter(Boolean);
+    active = [slides[0], ...additional];
+  };
   function schedule(delay = interval) {
     clearTimeout(timer);
-    if (!stopped && !paused && !document.hidden) timer = setTimeout(advance, delay);
+    if (started && !document.hidden) timer = setTimeout(advance,delay);
   }
   async function advance() {
-    if (running || stopped || paused || document.hidden) return;
+    if (running || document.hidden || !started) return;
     running = true;
     try {
-      for (let step = 1; step < slides.length; step++) {
-        const next = (index + step) % slides.length;
-        if (unavailable.has(next)) continue;
-        const data = slides[next];
-        back.hidden = true;
-        back.src = data.src;
-        try { await back.decode(); } catch { unavailable.add(next); continue; }
-        if (stopped || paused || document.hidden) return;
-        back.classList.toggle('clinic-photo-extra', next !== 0);
-        back.style.setProperty('--slide-position',data.position || '50% 50%');
-        back.style.setProperty('--slide-mobile-position',data.mobile || '50% 55%');
-        front.style.zIndex = '0';
-        back.style.zIndex = '1';
-        back.style.opacity = '0';
-        back.hidden = false;
-        const fade = back.animate([{opacity:0},{opacity:1}],{duration:fadeDuration,easing:'ease-in-out',fill:'both'});
-        await fade.finished;
-        back.style.opacity = '1';
-        fade.cancel();
-        front.hidden = true;
-        [front,back] = [back,front];
-        index = next;
-        schedule(interval - fadeDuration);
+      if (active.length < 2) await loadPhotos();
+      if (active.length < 2 || document.hidden) return;
+      const next = (index + 1) % active.length;
+      const data = active[next];
+      back.hidden = true;
+      back.src = data.src;
+      try { await back.decode(); } catch {
+        active.splice(next,1);
+        index = Math.max(0,active.findIndex(p => p.src === front.getAttribute('src')));
         return;
       }
-      // No additional images available: keep the original photograph visible.
-      stopped = true;
+      if (document.hidden) return;
+      back.classList.toggle('clinic-photo-extra',next !== 0);
+      back.style.setProperty('--slide-position',data.position || '50% 50%');
+      back.style.setProperty('--slide-mobile-position',data.mobile || '50% 55%');
+      front.style.zIndex = '0';
+      back.style.zIndex = '1';
+      back.style.opacity = '0';
+      back.hidden = false;
+      const fade = back.animate([{opacity:0},{opacity:1}],{duration:fadeDuration,easing:'ease-in-out',fill:'both'});
+      await fade.finished;
+      back.style.opacity = '1';
+      fade.cancel();
+      front.hidden = true;
+      [front,back] = [back,front];
+      index = next;
     } finally {
       running = false;
+      schedule(active.length > 1 ? interval - fadeDuration : interval);
     }
   }
-  frame.addEventListener('mouseenter', () => {paused = true; clearTimeout(timer);});
-  frame.addEventListener('mouseleave', () => {paused = false; if(!running) schedule();});
+  const ready = loadPhotos();
+  async function begin() {
+    if (started) return;
+    started = true;
+    await ready;
+    schedule();
+  }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) clearTimeout(timer);
     else if(!running) schedule();
   });
-  // The first photo must remain visible for three seconds after the logo intro.
   const intro = document.getElementById('clinic-welcome');
   if (intro && !intro.hidden) {
     const observer = new MutationObserver(() => {
-      if (intro.hidden) {observer.disconnect(); schedule();}
+      if (intro.hidden) {observer.disconnect(); begin();}
     });
     observer.observe(intro,{attributes:true,attributeFilter:['hidden']});
-  } else schedule();
+  } else begin();
 })();
 </script>
 <div id="explore"><details class="clinic-detail" id="philosophy"><summary><span data-i18n="navPhilosophy">Philosophy</span></summary><section id="philosophy-content" class="bg-white py-24 md:py-28">
