@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LeeWooJoo Dental Clinic | English-Speaking Dentist in Seoul</title>
   <meta name="description" content="LeeWooJoo Dental Clinic in Daerim-dong, Seoul. English consultations available for general dentistry, orthodontics, esthetic dentistry, prosthodontics, and implant treatment near Sindaebang Station and Guro Digital Complex." />
+  <link rel="preload" href="logo-vector.svg" as="image" type="image/svg+xml">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate) {
+      document.documentElement.classList.add('welcoming');
+    }
+  </script>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Noto Sans KR', system-ui, sans-serif; }
     section[id] {
@@ -237,26 +243,25 @@
     #clinic-welcome[hidden] {display:none}
     .welcome-paper {position:absolute;inset:0;background:#faf9f5}
     .welcome-lockup {position:relative;text-align:center}
-    .welcome-logo {display:block;width:min(94vw,860px);height:auto;transform-origin:top left;mix-blend-mode:multiply}
+    .welcome-logo {display:block;width:min(94vw,860px);height:auto;opacity:0;transform-origin:top left}
     html.welcoming .clinic-bar img {visibility:hidden}
 </style>
 </head>
 <body class="bg-[#f7f5f1] text-[#171717] antialiased">
   <!-- Header -->
   <header class="clinic-bar"><div class="clinic-inner">
-<a href="#home"><img src="logo.png" alt="이우주치과"></a><a class="clinic-book" href="https://naver.me/GbDLIRZB" data-i18n="bookShort">Book Appointment</a><select aria-label="Language"><option value="en">EN</option><option value="ko">한국어</option><option value="zh">中文</option></select></div></header>
+<a href="#home"><img src="logo-vector.svg" width="634" height="199" alt="이우주치과"></a><a class="clinic-book" href="https://naver.me/GbDLIRZB" data-i18n="bookShort">Book Appointment</a><select aria-label="Language"><option value="en">EN</option><option value="ko">한국어</option><option value="zh">中文</option></select></div></header>
 <div id="clinic-welcome" hidden aria-hidden="true"><div class="welcome-paper"></div>
-  <div class="welcome-lockup"><img class="welcome-logo" src="logo.png" width="634" height="199" alt=""></div>
+  <div class="welcome-lockup"><img class="welcome-logo" src="logo-vector.svg" width="634" height="199" alt=""></div>
 </div>
 <script>
 (() => {
   const panel = document.getElementById('clinic-welcome');
   const target = document.querySelector('.clinic-bar img');
-  if (!target || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches || !panel.animate) return;
-  try {
-    if (sessionStorage.getItem('clinic-welcome-seen-v3')) return;
-    sessionStorage.setItem('clinic-welcome-seen-v3', '1');
-  } catch {}
+  if (!target || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches || !panel.animate) {
+    document.documentElement.classList.remove('welcoming');
+    return;
+  }
   const logo = panel.querySelector('.welcome-logo');
   const paper = panel.querySelector('.welcome-paper');
   let timer;
@@ -264,24 +269,29 @@
     clearTimeout(timer);
     document.documentElement.classList.remove('welcoming');
     panel.hidden = true;
-    for (const event of ['keydown','resize','pagehide']) window.removeEventListener(event, finish);
+    for (const event of ['keydown','pagehide','resize']) window.removeEventListener(event, finish);
   }
   panel.hidden = false;
   document.documentElement.classList.add('welcoming');
   panel.onclick = finish;
-  for (const event of ['keydown','resize','pagehide']) window.addEventListener(event, finish);
+  for (const event of ['keydown','pagehide']) window.addEventListener(event, finish);
   timer = setTimeout(finish, 8000);
   async function play() {
     try {
-      await logo.decode();
+      await Promise.all([logo.decode(), target.decode()]);
       if (panel.hidden) return;
       clearTimeout(timer);
-      await logo.animate([{opacity:0},{opacity:1}], {duration:300}).finished;
+      const fade = logo.animate([{opacity:0},{opacity:1}], {duration:300,fill:'both',easing:'ease-out'});
+      await fade.finished;
+      if (panel.hidden) return;
+      logo.style.opacity = '1';
+      fade.cancel();
       await new Promise(resolve => setTimeout(resolve, 5000));
       if (panel.hidden) return;
       const from = logo.getBoundingClientRect(), to = target.getBoundingClientRect();
       if (!from.width || !to.width) return;
       const motion = {duration:650,easing:'cubic-bezier(.42,0,.18,1)',fill:'forwards'};
+      window.addEventListener('resize', finish, {once:true});
       paper.animate([{opacity:1},{opacity:0}], motion);
       await logo.animate([{transform:'none'},{transform:
         'translate('+(to.left-from.left)+'px,'+(to.top-from.top)+'px) scale('+to.width/from.width+','+to.height/from.height+')'
