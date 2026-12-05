@@ -21,12 +21,172 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/" />
   </url>
-  <url><loc>https://leewjdent.kr/orthodontics/</loc></url>
-  <url><loc>https://leewjdent.kr/implant/</loc></url>
-  <url><loc>https://leewjdent.kr/aesthetic/</loc></url>
-  <url><loc>https://leewjdent.kr/veneers/</loc></url>
-  <url><loc>https://leewjdent.kr/periodontal/</loc></url>
-  <url><loc>https://leewjdent.kr/insurance/</loc></url>
-  <url><loc>https://leewjdent.kr/tmj/</loc></url>
-  <url><loc>https://leewjdent.kr/dental-guide/</loc></url>
+  <url>
+    <loc>https://leewjdent.kr/orthodontics/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/orthodontics/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/orthodontics/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/orthodontics/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/orthodontics/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/en/orthodontics/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/orthodontics/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/orthodontics/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/orthodontics/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/orthodontics/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/zh/orthodontics/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/orthodontics/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/orthodontics/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/orthodontics/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/orthodontics/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/implant/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/implant/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/implant/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/implant/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/implant/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/en/implant/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/implant/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/implant/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/implant/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/implant/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/zh/implant/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/implant/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/implant/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/implant/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/implant/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/aesthetic/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/aesthetic/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/aesthetic/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/aesthetic/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/aesthetic/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/en/aesthetic/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/aesthetic/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/aesthetic/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/aesthetic/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/aesthetic/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/zh/aesthetic/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/aesthetic/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/aesthetic/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/aesthetic/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/aesthetic/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/veneers/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/veneers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/veneers/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/veneers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/veneers/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/en/veneers/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/veneers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/veneers/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/veneers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/veneers/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/zh/veneers/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/veneers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/veneers/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/veneers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/veneers/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/periodontal/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/periodontal/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/periodontal/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/periodontal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/periodontal/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/en/periodontal/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/periodontal/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/periodontal/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/periodontal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/periodontal/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/zh/periodontal/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/periodontal/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/periodontal/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/periodontal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/periodontal/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/insurance/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/insurance/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/insurance/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/insurance/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/insurance/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/en/insurance/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/insurance/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/insurance/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/insurance/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/insurance/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/zh/insurance/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/insurance/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/insurance/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/insurance/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/insurance/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/tmj/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/tmj/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/tmj/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/tmj/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/tmj/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/en/tmj/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/tmj/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/tmj/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/tmj/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/tmj/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/zh/tmj/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/tmj/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/tmj/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/tmj/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/tmj/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/dental-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/dental-guide/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/dental-guide/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/dental-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/dental-guide/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/en/dental-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/dental-guide/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/dental-guide/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/dental-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/dental-guide/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/zh/dental-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/dental-guide/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/dental-guide/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/dental-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/dental-guide/" />
+  </url>
 </urlset>
