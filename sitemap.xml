@@ -189,4 +189,67 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/dental-guide/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/dental-guide/" />
   </url>
+  <url>
+    <loc>https://leewjdent.kr/children/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/children/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/children/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/children/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/children/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/en/children/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/children/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/children/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/children/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/children/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/zh/children/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/children/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/children/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/children/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/children/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/medical-conditions/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/medical-conditions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/medical-conditions/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/medical-conditions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/medical-conditions/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/en/medical-conditions/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/medical-conditions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/medical-conditions/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/medical-conditions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/medical-conditions/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/zh/medical-conditions/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/medical-conditions/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/medical-conditions/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/medical-conditions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/medical-conditions/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/tooth-pain/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/tooth-pain/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/tooth-pain/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/tooth-pain/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/tooth-pain/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/en/tooth-pain/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/tooth-pain/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/tooth-pain/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/tooth-pain/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/tooth-pain/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/zh/tooth-pain/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/tooth-pain/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/tooth-pain/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/tooth-pain/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/tooth-pain/" />
+  </url>
 </urlset>
