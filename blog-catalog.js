@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const copy={"ko":{"button":"관련 블로그 글","close":"글 목록 닫기","empty":"등록된 한국어 관련 글이 아직 없습니다.","loading":"글 목록을 불러오는 중입니다.","error":"글 목록을 불러오지 못했습니다. 다시 눌러 시도해 주세요.","list":"관련 블로그 게시물"},"en":{"button":"Related blog articles","close":"Close article list","empty":"No English articles have been added for this topic yet.","loading":"Loading articles…","error":"Unable to load articles. Close and reopen to try again.","list":"Related blog articles"},"zh":{"button":"相关文章","close":"收起文章列表","empty":"本主题暂未收录中文博客文章。","loading":"正在加载文章…","error":"无法加载文章，请关闭后重试。","list":"相关博客文章"}};
+const copy={"ko":{"button":"관련 블로그 글 보기","close":"글 목록 닫기","empty":"등록된 한국어 관련 글이 아직 없습니다.","loading":"글 목록을 불러오는 중입니다.","error":"글 목록을 불러오지 못했습니다. 다시 눌러 시도해 주세요.","list":"관련 블로그 게시물"},"en":{"button":"View related blog articles","close":"Close article list","empty":"No English articles have been added for this topic yet.","loading":"Loading articles…","error":"Unable to load articles. Close and reopen to try again.","list":"Related blog articles"},"zh":{"button":"查看相关博客文章","close":"收起文章列表","empty":"本主题暂未收录中文博客文章。","loading":"正在加载文章…","error":"无法加载文章，请关闭后重试。","list":"相关博客文章"}};
 const lang=document.documentElement.lang.toLowerCase().startsWith("zh")?"zh":document.documentElement.lang==="ko"?"ko":"en";
 const t=copy[lang];let pending;
 const norm=s=>String(s).normalize("NFKC").replace(/^#/,"").replace(/[\s_-]/g,"").toLowerCase();
