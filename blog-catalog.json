@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "classification": "Verified published posts should carry their actual tags. Legacy links already present on this website are editorially classified until tags can be verified.",
+  "categories": {
+    "orthodontics": {
+      "ko": [
+        "치아교정",
+        "교정",
+        "교정치료",
+        "교정유지장치",
+        "유지장치"
+      ],
+      "en": [
+        "Orthodontics",
+        "Braces",
+        "Retainers",
+        "OrthodonticTreatment"
+      ],
+      "zh": [
+        "牙齿正畸",
+        "正畸",
+        "牙齿矫正",
+        "保持器"
+      ]
+    },
+    "implant": {
+      "ko": [
+        "임플란트",
+        "치과임플란트",
+        "골이식"
+      ],
+      "en": [
+        "DentalImplants",
+        "DentalImplant",
+        "Implants",
+        "BoneGrafting"
+      ],
+      "zh": [
+        "种植牙",
+        "牙种植",
+        "植骨"
+      ]
+    },
+    "aesthetic": {
+      "ko": [
+        "심미보철",
+        "심미치료",
+        "크라운",
+        "레진",
+        "인레이",
+        "보철치료"
+      ],
+      "en": [
+        "AestheticDentistry",
+        "CosmeticDentistry",
+        "DentalCrowns",
+        "DentalBonding",
+        "RestorativeDentistry"
+      ],
+      "zh": [
+        "美学修复",
+        "牙冠",
+        "树脂修复",
+        "嵌体"
+      ]
+    },
+    "veneers": {
+      "ko": [
+        "라미네이트",
+        "비니어",
+        "치아라미네이트"
+      ],
+      "en": [
+        "Veneers",
+        "DentalVeneers",
+        "PorcelainVeneers"
+      ],
+      "zh": [
+        "牙齿贴面",
+        "瓷贴面",
+        "贴面"
+      ]
+    },
+    "periodontal": {
+      "ko": [
+        "잇몸치료",
+        "스케일링",
+        "치주질환",
+        "치주치료",
+        "잇몸질환",
+        "치석",
+        "치주염"
+      ],
+      "en": [
+        "PeriodontalTreatment",
+        "GumHealth",
+        "GumDisease",
+        "Periodontitis",
+        "Scaling",
+        "DentalScaling"
+      ],
+      "zh": [
+        "牙周治疗",
+        "洁牙",
+        "牙周病",
+        "牙龈健康",
+        "牙结石"
+      ]
+    },
+    "insurance": {
+      "ko": [
+        "건강보험",
+        "건강보험진료",
+        "치과보험",
+        "보험임플란트",
+        "보험스케일링"
+      ],
+      "en": [
+        "DentalInsurance",
+        "NationalHealthInsurance",
+        "KoreanHealthInsurance"
+      ],
+      "zh": [
+        "韩国健康保险",
+        "牙科保险",
+        "医保洁牙"
+      ]
+    },
+    "tmj": {
+      "ko": [
+        "턱관절",
+        "턱관절진료",
+        "턱관절장애",
+        "스플린트"
+      ],
+      "en": [
+        "TMJ",
+        "TMD",
+        "JawJointCare",
+        "OcclusalSplint"
+      ],
+      "zh": [
+        "颞下颌关节",
+        "颞下颌关节紊乱",
+        "咬合板"
+      ]
+    },
+    "dental-guide": {
+      "ko": [
+        "치과건강정보",
+        "구강건강",
+        "치아건강",
+        "구강관리",
+        "예방치과"
+      ],
+      "en": [
+        "OralHealth",
+        "DentalHealth",
+        "PreventiveDentistry",
+        "DentalCare"
+      ],
+      "zh": [
+        "口腔健康",
+        "口腔护理",
+        "预防牙科"
+      ]
+    }
+  },
+  "posts": [
+    {
+      "title": "스케일링했는데 검은색이 안 없어져요. 치석과 착색은 어떻게 다른가요?",
+      "url": "https://blog.naver.com/leewjdent/224418990180",
+      "language": "ko",
+      "tags": [],
+      "editorialCategories": [
+        "periodontal"
+      ]
+    },
+    {
+      "title": "An adult tooth is growing behind my child’s baby tooth. What should I do?",
+      "url": "https://blog.naver.com/leewjdent/224503770591",
+      "language": "en",
+      "tags": [],
+      "editorialCategories": [
+        "dental-guide"
+      ]
+    },
+    {
+      "title": "Why does food keep getting stuck between the same two molars?",
+      "url": "https://blog.naver.com/leewjdent/224502364493",
+      "language": "en",
+      "tags": [],
+      "editorialCategories": [
+        "dental-guide"
+      ]
+    },
+    {
+      "title": "Can bonding or veneers restore worn front teeth?",
+      "url": "https://blog.naver.com/leewjdent/224454403508",
+      "language": "en",
+      "tags": [],
+      "editorialCategories": [
+        "aesthetic",
+        "veneers"
+      ]
+    }
+  ]
+}
