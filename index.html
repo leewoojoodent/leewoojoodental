@@ -280,7 +280,7 @@
 <body class="bg-[#f7f5f1] text-[#171717] antialiased">
   <!-- Header -->
   <header class="clinic-bar"><div class="clinic-inner">
-<a href="#home"><img src="logo-vector.svg" width="634" height="199" alt="이우주치과"></a><a class="clinic-book" href="https://naver.me/GbDLIRZB" data-i18n="bookShort">Book Appointment</a><select aria-label="Language"><option value="en" selected>EN</option><option value="ko">한국어</option><option value="zh">中文</option></select></div></header>
+<a href="#home"><img src="logo-vector.svg" width="634" height="199" alt="이우주치과"></a><a data-appointment-choice aria-haspopup="dialog" class="clinic-book" href="https://naver.me/GbDLIRZB" data-i18n="bookShort">Book Appointment</a><select aria-label="Language"><option value="en" selected>EN</option><option value="ko">한국어</option><option value="zh">中文</option></select></div></header>
 <div id="clinic-welcome" hidden aria-hidden="true"><div class="welcome-paper"></div>
   <div class="welcome-lockup"><img class="welcome-logo" src="logo-vector.svg" width="634" height="199" alt=""></div>
 </div>
@@ -512,7 +512,7 @@
           </div>
         </div>
         <div class="mt-7 flex flex-col gap-3 sm:flex-row md:mt-10">
-          <a href="https://naver.me/GbDLIRZB" target="_blank" class="inline-flex items-center justify-center rounded-full bg-[#03C75A] px-8 py-4 text-base font-semibold text-white shadow-xl shadow-black/20 transition hover:bg-[#02b350]" data-i18n="bookLong">Book an Appointment</a>
+          <a data-appointment-choice aria-haspopup="dialog" href="https://naver.me/GbDLIRZB" target="_blank" class="inline-flex items-center justify-center rounded-full bg-[#03C75A] px-8 py-4 text-base font-semibold text-white shadow-xl shadow-black/20 transition hover:bg-[#02b350]" data-i18n="bookLong">Book an Appointment</a>
           <a href="#general-care" class="inline-flex items-center justify-center rounded-full border border-white/35 bg-white/10 px-8 py-4 text-base font-semibold text-white backdrop-blur transition hover:bg-white/18" data-i18n="viewCare">View Treatments</a>
           <a href="#doctor" class="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-8 py-4 text-base font-semibold text-white backdrop-blur transition hover:bg-white/18 md:hidden" data-i18n="doctorProfileButton">Meet the Dentist</a>
         </div>
@@ -729,9 +729,7 @@
       <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/68">
         We provide clear guidance on your condition and treatment options, so you can make an informed decision.
       </p>
-      <a href="https://naver.me/GbDLIRZB" target="_blank" class="mt-10 inline-flex rounded-full bg-[#03C75A] px-9 py-4 text-base font-semibold text-white shadow-lg transition hover:bg-[#02b350]">
-        Book on Naver
-      </a>
+      <a data-appointment-choice aria-haspopup="dialog" href="https://naver.me/GbDLIRZB" target="_blank" class="mt-10 inline-flex rounded-full bg-[#03C75A] px-9 py-4 text-base font-semibold text-white shadow-lg transition hover:bg-[#02b350]">Book an Appointment</a>
     </div>
   </section></details><details class="clinic-detail" id="faq"><summary>Frequently asked questions</summary><section class="bg-white px-5 py-12"><div class="mx-auto max-w-4xl"><h2 class="text-3xl font-semibold tracking-tight mb-8">Frequently asked questions</h2><div class="space-y-6"><article class="border-b border-neutral-200 pb-5"><h3 class="text-lg font-semibold text-neutral-950">Where is LeeWooJoo Dental Clinic?</h3><p class="mt-2 leading-7 text-neutral-600">We are located at Room 301, Samsung YJ Grand Building, 675 Siheung-daero, Yeongdeungpo-gu, Seoul (Daerim-dong 952-19), near Sindaebang Station and Guro Digital Complex, with access from Singil-dong, Sinpung Station, Sindaebang-dong in Dongjak-gu and Boramae.</p></article><article class="border-b border-neutral-200 pb-5"><h3 class="text-lg font-semibold text-neutral-950">What dental treatments are available?</h3><p class="mt-2 leading-7 text-neutral-600">The clinic provides general dental care, orthodontics, implants, aesthetic prosthodontics and temporomandibular joint care. Treatment options are discussed after an examination.</p></article><article class="border-b border-neutral-200 pb-5"><h3 class="text-lg font-semibold text-neutral-950">Can I consult in English?</h3><p class="mt-2 leading-7 text-neutral-600">Consultations are available in Korean and English.</p></article><article class="border-b border-neutral-200 pb-5"><h3 class="text-lg font-semibold text-neutral-950">What are the clinic hours?</h3><p class="mt-2 leading-7 text-neutral-600">Monday, Thursday and Friday: 10:00–19:00; Tuesday: 10:00–20:30; lunch break: 13:00–14:00. Saturday: 10:00–14:00 without a lunch break. Wednesday is generally closed; appointments are required for Wednesday care. Closed on Sundays and public holidays.</p></article><article class="border-b border-neutral-200 pb-5"><h3 class="text-lg font-semibold text-neutral-950">How can I book an appointment?</h3><p class="mt-2 leading-7 text-neutral-600">Please call 02-848-2875 or use the Naver booking link on this website.</p></article></div></div></section></details>
   
@@ -1231,5 +1229,42 @@
 
   </script>
 <script src="/site-analytics.js"></script>
+
+<!-- Appointment choice: external links only; no personal data collected on this website. -->
+<style>
+#appointment-choice{box-sizing:border-box;width:min(92vw,430px);max-height:85vh;overflow:auto;border:1px solid #d5dcd6;border-radius:22px;padding:24px;background:#fff;color:#203e38;box-shadow:0 18px 64px #0003;text-align:center}
+#appointment-choice::backdrop{background:rgba(0,0,0,.48)}
+#appointment-choice h2{font-size:1.35rem;font-weight:600;margin:0 0 18px}
+#appointment-choice .appointment-option{display:block;padding:14px 12px;margin:10px 0;border-radius:12px;color:#fff;font-weight:600;text-decoration:none;line-height:1.4}
+#appointment-choice .appointment-naver{background:#007c38}
+#appointment-choice .appointment-direct{background:#285e55}
+#appointment-choice p{font-size:.88rem;line-height:1.6;margin:12px 0;color:#47574f}
+#appointment-choice button{background:transparent;border:1px solid #d5dcd6;border-radius:10px;padding:9px 20px;margin-top:8px;color:#203e38;cursor:pointer}
+#appointment-choice a:focus-visible,#appointment-choice button:focus-visible{outline:3px solid #497166;outline-offset:3px}
+</style>
+<dialog id="appointment-choice" aria-labelledby="appointment-choice-title">
+  <h2 id="appointment-choice-title">Book an Appointment</h2>
+  <a class="appointment-option appointment-naver" href="https://naver.me/GbDLIRZB" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Book via NAVER</a>
+  <a class="appointment-option appointment-direct" href="https://naver.me/GT4ow1fS" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Request Directly</a>
+  <p>No NAVER account required for direct requests. Your appointment is confirmed only after our clinic contacts you.</p>
+  <p>Direct requests open NAVER Form (an external service). Only your name and phone number are requested.</p>
+  <form method="dialog"><button type="submit">Close</button></form>
+</dialog>
+<script>
+(function(){
+  var dialog=document.getElementById('appointment-choice');
+  if(!dialog || typeof dialog.showModal!=='function') return;
+  var opener;
+  document.querySelectorAll('[data-appointment-choice]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0) return;
+      e.preventDefault();opener=a;
+      if(!dialog.open) dialog.showModal();
+    });
+  });
+  dialog.addEventListener('close',function(){if(opener) opener.focus();});
+  dialog.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){dialog.close();});});
+})();
+</script>
 </body>
 </html>
