@@ -276,7 +276,7 @@
 <body class="bg-[#f7f5f1] text-[#171717] antialiased">
   <!-- Header -->
   <header class="clinic-bar"><div class="clinic-inner">
-<a href="#home"><img src="logo-vector.svg" width="634" height="199" alt="이우주치과"></a><a data-appointment-choice aria-haspopup="dialog" class="clinic-book" href="https://naver.me/GbDLIRZB" data-i18n="bookShort">预约就诊</a><select aria-label="Language"><option value="en">EN</option><option value="ko">한국어</option><option value="zh" selected>中文</option></select></div></header>
+<a href="#home"><img src="logo-vector.svg" width="634" height="199" alt="이우주치과"></a><a data-appointment-choice aria-haspopup="dialog" class="clinic-book" href="#appointment-choice" data-i18n="bookShort">预约就诊</a><select aria-label="Language"><option value="en">EN</option><option value="ko">한국어</option><option value="zh" selected>中文</option></select></div></header>
 <div id="clinic-welcome" hidden aria-hidden="true"><div class="welcome-paper"></div>
   <div class="welcome-lockup"><img class="welcome-logo" src="logo-vector.svg" width="634" height="199" alt=""></div>
 </div>
@@ -508,7 +508,7 @@
           </div>
         </div>
         <div class="mt-7 flex flex-col gap-3 sm:flex-row md:mt-10">
-          <a data-appointment-choice aria-haspopup="dialog" href="https://naver.me/GbDLIRZB" target="_blank" class="inline-flex items-center justify-center rounded-full bg-[#03C75A] px-8 py-4 text-base font-semibold text-white shadow-xl shadow-black/20 transition hover:bg-[#02b350]" data-i18n="bookLong">预约就诊</a>
+          <a data-appointment-choice aria-haspopup="dialog" href="#appointment-choice" class="inline-flex items-center justify-center rounded-full bg-[#03C75A] px-8 py-4 text-base font-semibold text-white shadow-xl shadow-black/20 transition hover:bg-[#02b350]" data-i18n="bookLong">预约就诊</a>
           <a href="#general-care" class="inline-flex items-center justify-center rounded-full border border-white/35 bg-white/10 px-8 py-4 text-base font-semibold text-white backdrop-blur transition hover:bg-white/18" data-i18n="viewCare">查看诊疗项目</a>
           <a href="#doctor" class="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-8 py-4 text-base font-semibold text-white backdrop-blur transition hover:bg-white/18 md:hidden" data-i18n="doctorProfileButton">医生履历</a>
         </div>
@@ -725,7 +725,7 @@
       <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/68">
         会把现在的情况和可选择的治疗方案说明清楚。
       </p>
-      <a data-appointment-choice aria-haspopup="dialog" href="https://naver.me/GbDLIRZB" target="_blank" class="mt-10 inline-flex rounded-full bg-[#03C75A] px-9 py-4 text-base font-semibold text-white shadow-lg transition hover:bg-[#02b350]">预约就诊</a>
+      <a data-appointment-choice aria-haspopup="dialog" href="#appointment-choice" class="mt-10 inline-flex rounded-full bg-[#03C75A] px-9 py-4 text-base font-semibold text-white shadow-lg transition hover:bg-[#02b350]">预约就诊</a>
     </div>
   </section></details><details class="clinic-detail" id="faq"><summary>常见问题</summary><section class="bg-white px-5 py-12"><div class="mx-auto max-w-4xl"><h2 class="text-3xl font-semibold tracking-tight mb-8">常见问题</h2><div class="space-y-6"><article class="border-b border-neutral-200 pb-5"><h3 class="text-lg font-semibold text-neutral-950">诊所在哪里？</h3><p class="mt-2 leading-7 text-neutral-600">位于首尔永登浦区始兴大路675号 Samsung YJ Grand 大厦301室（大林洞952-19），靠近新大方站和九老数码园区，也方便新吉洞、新丰站、铜雀区新大方洞及波拉梅周边的患者就诊。</p></article><article class="border-b border-neutral-200 pb-5"><h3 class="text-lg font-semibold text-neutral-950">提供哪些牙科诊疗？</h3><p class="mt-2 leading-7 text-neutral-600">提供基础牙科、正畸、种植牙、美学修复及颞下颌关节诊疗。检查后说明适合患者的治疗方案。</p></article><article class="border-b border-neutral-200 pb-5"><h3 class="text-lg font-semibold text-neutral-950">可以用英语咨询吗？</h3><p class="mt-2 leading-7 text-neutral-600">可使用韩语和英语咨询。</p></article><article class="border-b border-neutral-200 pb-5"><h3 class="text-lg font-semibold text-neutral-950">诊疗时间是什么时候？</h3><p class="mt-2 leading-7 text-neutral-600">周一、周四、周五10:00–19:00，周二10:00–20:30，午休13:00–14:00。周六10:00–14:00（无午休）。周三通常休诊，如需就诊请提前预约。周日及公休日休诊。</p></article><article class="border-b border-neutral-200 pb-5"><h3 class="text-lg font-semibold text-neutral-950">如何预约？</h3><p class="mt-2 leading-7 text-neutral-600">请拨打02-848-2875，或通过本网站的Naver预约按钮预约。</p></article></div></div></section></details>
   
@@ -1237,6 +1237,10 @@
 #appointment-choice p{font-size:.88rem;line-height:1.6;margin:12px 0;color:#47574f}
 #appointment-choice button{background:transparent;border:1px solid #d5dcd6;border-radius:10px;padding:9px 20px;margin-top:8px;color:#203e38;cursor:pointer}
 #appointment-choice a:focus-visible,#appointment-choice button:focus-visible{outline:3px solid #497166;outline-offset:3px}
+#appointment-choice:target:not([open]){display:block;position:fixed;inset:0;margin:auto;z-index:2147483647;height:fit-content;box-shadow:0 0 0 100vmax rgba(0,0,0,.48),0 18px 64px #0003}
+#appointment-choice .appointment-close-fallback{display:none;color:#203e38;text-decoration:underline;padding:9px 20px}
+#appointment-choice:target:not([open]) .appointment-close-fallback{display:inline-block}
+#appointment-choice:target:not([open]) form{display:none}
 </style>
 <dialog id="appointment-choice" aria-labelledby="appointment-choice-title">
   <h2 id="appointment-choice-title">预约就诊</h2>
@@ -1245,6 +1249,7 @@
   <p>直接申请预约无需 NAVER 账号。诊所将通过电话联系您，确认后预约才生效。</p>
   <p>直接申请将打开 NAVER Form（外部服务），仅填写姓名及联系电话。 由 LeeWooJoo 牙科通过 NAVER Form 收集姓名和联系电话，仅用于联系及确认预约。预约申请处理完毕后删除表单中的个人信息。您可以拒绝同意并选择电话预约：02-848-2875。</p>
   <form method="dialog"><button type="submit">关闭</button></form>
+  <a class="appointment-close-fallback" href="#home">关闭</a>
 </dialog>
 <script>
 (function(){
@@ -1253,9 +1258,12 @@
   var opener;
   document.querySelectorAll('[data-appointment-choice]').forEach(function(a){
     a.addEventListener('click',function(e){
-      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0) return;
-      e.preventDefault();opener=a;
-      if(!dialog.open) dialog.showModal();
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+      try {
+        opener=a;
+        if(!dialog.open) dialog.showModal();
+        e.preventDefault();
+      } catch(err) { /* The hash link opens the same choices without JavaScript. */ }
     });
   });
   dialog.addEventListener('close',function(){if(opener) opener.focus();});
