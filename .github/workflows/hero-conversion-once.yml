@@ -1,0 +1,41 @@
+name: One-time hero image conversion
+on:
+  push:
+    branches: [hero-webp-optimization]
+    paths: ['.github/workflows/hero-conversion-once.yml']
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Convert existing original without cropping
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          src=Path('intro-hero.jpg.png')
+          im=Image.open(src).convert('RGB')
+          for width in (840, 1672):
+              copy=im.copy()
+              copy.thumbnail((width, im.height), Image.Resampling.LANCZOS)
+              out=Path(f'intro-hero-{width}.webp')
+              copy.save(out,'WEBP',quality=86,method=6)
+              with Image.open(out) as check:
+                  check.load()
+                  print(out,check.size,out.stat().st_size)
+              assert out.stat().st_size < src.stat().st_size
+          print('original',im.size,src.stat().st_size)
+          PY
+      - name: Commit only converted images to the review branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add intro-hero-840.webp intro-hero-1672.webp
+          git commit -m "Generate responsive WebP copies of original clinic photo"
+          git push origin HEAD:hero-webp-optimization
