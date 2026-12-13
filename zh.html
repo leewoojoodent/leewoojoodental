@@ -20,6 +20,7 @@
   <meta property="og:locale" content="zh_CN" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dentist","@id":"https://leewjdent.kr/#clinic","name":"이우주치과","alternateName":["LeeWooJoo Dental Clinic","이우주치과의원"],"url":"https://leewjdent.kr/","telephone":"+82-2-848-2875","logo":"https://leewjdent.kr/logo-vector.svg","image":"https://leewjdent.kr/intro-hero.jpg.png","address":{"@type":"PostalAddress","streetAddress":"시흥대로 675, 삼성YJ그랜드빌딩 3층 301호 (대림동)","addressLocality":"영등포구","addressRegion":"서울특별시","addressCountry":"KR","postalCode":"07442"},"sameAs":["https://blog.naver.com/leewjdent","https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?ykiho=JDQ4MTg4MSM1MSMkMSMkMCMkNzIkNTgxMzUxIzMxIyQxIyQ3IyQ3OSQzNjE0ODEjNjEjJDEjJDAjJDgz"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Thursday","Friday","Tuesday"],"opens":"10:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Thursday","Friday"],"opens":"14:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"14:00","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"14:00"}],"availableLanguage":["Korean","English"],"employee":{"@id":"https://leewjdent.kr/#dentist"}},{"@type":"WebSite","@id":"https://leewjdent.kr/#website","name":"이우주치과","alternateName":"LeeWooJoo Dental Clinic","url":"https://leewjdent.kr/","publisher":{"@id":"https://leewjdent.kr/#clinic"},"inLanguage":["ko","en","zh-CN"]},{"@type":"WebPage","@id":"https://leewjdent.kr/zh.html#webpage","url":"https://leewjdent.kr/zh.html","name":"LeeWooJoo牙科（이우주치과）｜首尔大林洞牙科・正畸・种植牙","description":"位于首尔永登浦区大林洞的LeeWooJoo牙科，邻近新吉洞、新丰站、铜雀区新大方洞、新大方站、波拉梅及九老数码园区。提供基础牙科、正畸、种植牙、美学修复及颞下颌关节诊疗。可使用韩语和英语咨询。预约电话02-848-2875。","inLanguage":"zh-CN","isPartOf":{"@id":"https://leewjdent.kr/#website"},"about":{"@id":"https://leewjdent.kr/#clinic"}},{"@type":"Person","@id":"https://leewjdent.kr/#dentist","name":"이우주","jobTitle":"통합치의학과 전문의","worksFor":{"@id":"https://leewjdent.kr/#clinic"}}]}</script>
   <link rel="preload" href="logo-vector.svg" as="image" type="image/svg+xml">
+  <link rel="preload" as="image" href="intro-hero-1672.webp" imagesrcset="intro-hero-840.webp 840w, intro-hero-1672.webp 1672w" imagesizes="(max-width: 700px) 92vw, 540px" fetchpriority="high">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate) {
@@ -96,7 +97,10 @@
     .hero-bg {
       background:
         linear-gradient(rgba(10, 18, 28, 0.58), rgba(10, 18, 28, 0.68)),
-        url('intro-hero.jpg.png') center/cover no-repeat;
+        url('intro-hero-1672.webp') center/cover no-repeat;
+    }
+    @media (max-width: 700px) {
+      .hero-bg {background-image:linear-gradient(rgba(10, 18, 28, 0.58), rgba(10, 18, 28, 0.68)),url('intro-hero-840.webp');}
     }
     .soft-bg {
       background:
@@ -352,7 +356,7 @@
 })();
 </script>
 <main><section id="home" class="clinic-intro"><div class="clinic-inner clinic-stage"><div><h1 lang="en">Precision<br><em>and Empathy</em></h1><p data-i18n="clinicMotto">细致观察每一处细节，耐心倾听您的心声。</p><a href="#explore"><span data-i18n="clinicExplore">了解诊所</span> ↓</a></div><div class="clinic-photo clinic-photo-slideshow">
-      <img class="clinic-photo-slide" src="intro-hero.jpg.png" alt="" fetchpriority="high">
+      <img class="clinic-photo-slide" src="intro-hero-1672.webp" srcset="intro-hero-840.webp 840w, intro-hero-1672.webp 1672w" sizes="(max-width: 700px) 92vw, 540px" alt="" fetchpriority="high">
       <img class="clinic-photo-slide" alt="" hidden>
     </div></div></section>
 <script>
@@ -360,7 +364,7 @@
   const frame = document.querySelector('.clinic-photo-slideshow');
   if (!frame || !Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const slides = [
-    {src:'intro-hero.jpg.png'},
+    {src:'intro-hero-1672.webp',srcset:'intro-hero-840.webp 840w, intro-hero-1672.webp 1672w',sizes:'(max-width: 700px) 92vw, 540px'},
     {src:'clinic-slide-hallway.webp', position:'50% 55%', mobile:'50% 48%'},
     {src:'clinic-slide-reception.webp?v=e20d263b', position:'50% 60%', mobile:'50% 59%'},
     {src:'clinic-slide-lounge.webp?v=e8d9b0d9', position:'50% 55%', mobile:'50% 65%'},
@@ -377,6 +381,7 @@
   const interval = 3000, fadeDuration = 750;
   const check = async data => {
     const image = new Image();
+    image.fetchPriority = 'low';
     image.src = data.src;
     try { await image.decode(); return data; } catch { return null; }
   };
@@ -398,6 +403,9 @@
       const next = (index + 1) % active.length;
       const data = active[next];
       back.hidden = true;
+      back.fetchPriority = 'auto';
+      if(data.srcset){back.sizes=data.sizes;back.srcset=data.srcset;}
+      else {back.removeAttribute('srcset');back.removeAttribute('sizes');}
       back.src = data.src;
       try { await back.decode(); } catch {
         active.splice(next,1);
@@ -424,11 +432,13 @@
       schedule(active.length > 1 ? interval - fadeDuration : interval);
     }
   }
-  const ready = loadPhotos();
+  let starting = false;
   async function begin() {
-    if (started) return;
+    if (started || starting) return;
+    starting = true;
+    try { await front.decode(); } catch {}
+    await loadPhotos();
     started = true;
-    await ready;
     schedule();
   }
   document.addEventListener('visibilitychange', () => {
@@ -457,7 +467,7 @@
       <div class="mt-12 grid gap-6 md:grid-cols-3">
         <article class="overflow-hidden rounded-[1.6rem] bg-white shadow-sm ring-1 ring-black/5">
           <div class="philosophy-image-wrap relative h-56 overflow-hidden bg-[#eef4f2]">
-            <img src="visuals/standard-0.webp?v=de1f8a19" alt="정직한 진단을 상징하는 치과 진단 도구" class="philosophy-image h-full w-full object-cover" />
+            <img loading="lazy" decoding="async" src="visuals/standard-0.webp?v=de1f8a19" alt="정직한 진단을 상징하는 치과 진단 도구" class="philosophy-image h-full w-full object-cover" />
           </div>
           <div class="p-7">
             <h3 class="text-2xl font-semibold tracking-[-0.04em]">准确诊断</h3>
@@ -466,8 +476,8 @@
         </article>
         <article class="overflow-hidden rounded-[1.6rem] bg-white shadow-sm ring-1 ring-black/5">
           <div class="philosophy-image-wrap relative h-56 overflow-hidden bg-[#f3f1ea]">
-            <img src="visuals/standard-1.webp?v=5afa028e" alt="" class="philosophy-focus-bg absolute inset-0 h-full w-full object-cover object-bottom" />
-            <img src="visuals/standard-1.webp?v=5afa028e" alt="섬세한 심미 기준을 상징하는 치아 색상 샘플" class="philosophy-focus-main relative h-full w-full object-cover" />
+            <img loading="lazy" decoding="async" src="visuals/standard-1.webp?v=5afa028e" alt="" class="philosophy-focus-bg absolute inset-0 h-full w-full object-cover object-bottom" />
+            <img loading="lazy" decoding="async" src="visuals/standard-1.webp?v=5afa028e" alt="섬세한 심미 기준을 상징하는 치아 색상 샘플" class="philosophy-focus-main relative h-full w-full object-cover" />
           </div>
           <div class="p-7">
             <h3 class="text-2xl font-semibold tracking-[-0.04em]">细致的美学标准</h3>
@@ -476,8 +486,8 @@
         </article>
         <article class="overflow-hidden rounded-[1.6rem] bg-white shadow-sm ring-1 ring-black/5">
           <div class="philosophy-image-wrap relative h-56 overflow-hidden bg-[#ece8df]">
-            <img src="visuals/standard-2.webp?v=62f8ffe1" alt="" class="philosophy-focus-bg absolute inset-0 h-full w-full object-cover object-bottom" />
-            <img src="visuals/standard-2.webp?v=62f8ffe1" alt="오래 가는 결과를 위한 정밀한 치과 장비" class="philosophy-focus-main relative h-full w-full object-cover" />
+            <img loading="lazy" decoding="async" src="visuals/standard-2.webp?v=62f8ffe1" alt="" class="philosophy-focus-bg absolute inset-0 h-full w-full object-cover object-bottom" />
+            <img loading="lazy" decoding="async" src="visuals/standard-2.webp?v=62f8ffe1" alt="오래 가는 결과를 위한 정밀한 치과 장비" class="philosophy-focus-main relative h-full w-full object-cover" />
           </div>
           <div class="p-7">
             <h3 class="text-2xl font-semibold tracking-[-0.04em]">持久的治疗结果</h3>
@@ -557,7 +567,7 @@
       <div class="rounded-[1.65rem] bg-white p-3.5 text-neutral-950 shadow-2xl shadow-black/20 md:rounded-[2.4rem] md:p-8 md:shadow-none">
         <div class="grid gap-2.5 md:grid-cols-[.85fr_1.15fr] md:items-center md:gap-8">
           <div class="relative mx-auto aspect-[4/5] w-full max-w-[320px] overflow-hidden rounded-[1.1rem] bg-neutral-50 md:rounded-[1.8rem]">
-            <img src="doctor-profile.jpg?v=portrait2" alt="원장 이우주" width="1365" height="2048" class="absolute left-1/2 top-[-9%] h-auto w-[145%] max-w-none -translate-x-1/2" />
+            <img loading="lazy" decoding="async" src="doctor-profile.jpg?v=portrait2" alt="원장 이우주" width="1365" height="2048" class="absolute left-1/2 top-[-9%] h-auto w-[145%] max-w-none -translate-x-1/2" />
           </div>
           <div>
             <p class="text-[10px] font-semibold tracking-[0.24em] text-neutral-400 md:text-sm">DIRECTOR</p>
@@ -591,7 +601,7 @@
 <article class="overflow-hidden rounded-[2rem] bg-white text-neutral-950 shadow-sm"><div class="p-6"><h3 class="text-2xl font-semibold">牙周治疗</h3><p class="mt-4 leading-7 text-neutral-600">根据牙龈和牙槽骨情况安排治疗与维护。</p></div></article>
 <article class="overflow-hidden rounded-[2rem] bg-white shadow-sm ring-1 ring-black/5">
           <div class="specialty-image-wrap relative h-52 overflow-hidden bg-white">
-            <img src="visuals/care-3.webp" alt="턱관절" class="general-care-image h-full w-full object-cover" />
+            <img loading="lazy" decoding="async" src="visuals/care-3.webp" alt="턱관절" class="general-care-image h-full w-full object-cover" />
           </div>
           <div class="p-8">
             <h3 class="text-2xl font-semibold tracking-[-0.04em]">颞下颌关节</h3>
@@ -607,9 +617,9 @@
           <h2 class="text-4xl font-semibold tracking-[-0.055em] md:text-6xl" data-i18n="specialtyTitle">Lee Woo Joo牙科的<br />特色诊疗</h2>
         </div>
         <p class="text-lg leading-8 text-white/72">综合评估牙齿排列、咬合与牙龈线，必要时将正畸、修复与种植纳入同一治疗计划。</p></div>
-<div class="mt-14 grid gap-5 md:grid-cols-3"><article class="overflow-hidden rounded-[2rem] bg-white text-neutral-950 shadow-sm"><img src="visuals/care-0.webp" alt="교정치료" class="general-care-image h-full w-full object-cover" /><div class="p-6"><h3 class="text-2xl font-semibold">牙齿正畸</h3><p class="mt-4 leading-7 text-neutral-600">综合考虑牙齿排列与咬合关系。</p></div></article>
-<article class="overflow-hidden rounded-[2rem] bg-white text-neutral-950 shadow-sm"><img src="visuals/care-1.webp" alt="심미보철" class="general-care-image h-full w-full object-cover" /><div class="p-6"><h3 class="text-2xl font-semibold">口腔修复</h3><p class="mt-4 leading-7 text-neutral-600">设计牙冠和贴面时，兼顾牙齿形态、颜色和牙龈线。</p></div></article>
-<article class="overflow-hidden rounded-[2rem] bg-white text-neutral-950 shadow-sm"><img src="visuals/care-2.webp" alt="임플란트" class="general-care-image h-full w-full object-cover" /><div class="p-6"><h3 class="text-2xl font-semibold">种植牙</h3><p class="mt-4 leading-7 text-neutral-600">根据牙槽骨和咬合情况，一并规划种植位置与后续修复。</p></div></article>
+<div class="mt-14 grid gap-5 md:grid-cols-3"><article class="overflow-hidden rounded-[2rem] bg-white text-neutral-950 shadow-sm"><img loading="lazy" decoding="async" src="visuals/care-0.webp" alt="교정치료" class="general-care-image h-full w-full object-cover" /><div class="p-6"><h3 class="text-2xl font-semibold">牙齿正畸</h3><p class="mt-4 leading-7 text-neutral-600">综合考虑牙齿排列与咬合关系。</p></div></article>
+<article class="overflow-hidden rounded-[2rem] bg-white text-neutral-950 shadow-sm"><img loading="lazy" decoding="async" src="visuals/care-1.webp" alt="심미보철" class="general-care-image h-full w-full object-cover" /><div class="p-6"><h3 class="text-2xl font-semibold">口腔修复</h3><p class="mt-4 leading-7 text-neutral-600">设计牙冠和贴面时，兼顾牙齿形态、颜色和牙龈线。</p></div></article>
+<article class="overflow-hidden rounded-[2rem] bg-white text-neutral-950 shadow-sm"><img loading="lazy" decoding="async" src="visuals/care-2.webp" alt="임플란트" class="general-care-image h-full w-full object-cover" /><div class="p-6"><h3 class="text-2xl font-semibold">种植牙</h3><p class="mt-4 leading-7 text-neutral-600">根据牙槽骨和咬合情况，一并规划种植位置与后续修复。</p></div></article>
 </div></div>
   </section></details>
 <details class="clinic-detail" id="english-articles"><summary>诊疗与口腔健康知识</summary>
@@ -711,7 +721,7 @@
       </div>
       <div class="overflow-hidden rounded-[2rem] bg-[#f7f5f1] p-6 shadow-sm ring-1 ring-black/5">
         <div class="overflow-hidden rounded-[1.5rem] bg-white shadow-sm ring-1 ring-black/5">
-          <img src="naver-map2.png" alt="이우주치과 네이버 지도 위치" class="h-[520px] w-full object-cover" />
+          <img loading="lazy" decoding="async" src="naver-map2.png" alt="이우주치과 네이버 지도 위치" class="h-[520px] w-full object-cover" />
         </div>
         <a href="https://naver.me/GprlHnRp" target="_blank" class="mt-4 flex items-center justify-center rounded-full bg-[#03C75A] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#02b350]">
           打开Naver地图
