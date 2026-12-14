@@ -252,4 +252,25 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/tooth-pain/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/tooth-pain/" />
   </url>
+  <url>
+    <loc>https://leewjdent.kr/doctor/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/doctor/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/doctor/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/doctor/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/doctor/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/en/doctor/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/doctor/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/doctor/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/doctor/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/doctor/" />
+  </url>
+  <url>
+    <loc>https://leewjdent.kr/zh/doctor/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://leewjdent.kr/doctor/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leewjdent.kr/en/doctor/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://leewjdent.kr/zh/doctor/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leewjdent.kr/doctor/" />
+  </url>
 </urlset>
