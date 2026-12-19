@@ -274,6 +274,27 @@
     @media(max-width:700px){.clinic-bar a[href="#home"]{width:min(140.18px,36vw)}}
     html {scrollbar-gutter:stable}
     html.welcoming .clinic-bar img {visibility:hidden}
+#general-care-content{padding:56px 28px 62px;background:#faf9f6}
+.clinic-services{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:auto;max-width:1210px}
+.clinic-services article{padding:4px 24px 8px}
+.clinic-services article+article{border-left:1px solid #e5e3dd}
+.clinic-services svg{width:52px;height:52px}
+.clinic-services h3{color:#262622;font-size:22px;font-weight:600;letter-spacing:-.045em;margin:20px 0 8px}
+.clinic-services p{font-size:16px;line-height:1.65;color:#666560;word-break:keep-all}
+.clinic-services div{min-width:0;overflow-wrap:anywhere}
+.clinic-services h3{text-wrap:balance}
+html[lang^="zh"] .clinic-services p{word-break:normal}
+@media(min-width:851px) and (max-width:1120px){.clinic-services article{padding-inline:12px}
+.clinic-services h3{font-size:19px}
+}
+@media(max-width:850px){#general-care-content{padding:6px 22px 12px}
+.clinic-services{grid-template-columns:1fr}
+.clinic-services article{display:flex;gap:20px;align-items:center;padding:22px 3px}
+.clinic-services article+article{border:0;border-top:1px solid #e5e3dd}
+.clinic-services h3{font-size:19px;margin:0 0 4px}
+.clinic-services svg{flex:none;width:44px;height:44px}
+.clinic-services p{font-size:15px;line-height:1.6}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://leewjdent.kr/ko.html#faq","name":"자주 묻는 질문","inLanguage":"ko","isPartOf":{"@id":"https://leewjdent.kr/ko.html#webpage"},"mainEntity":[{"@type":"Question","name":"이우주치과는 어디에 있나요?","acceptedAnswer":{"@type":"Answer","text":"서울 영등포구 시흥대로 675 삼성 YJ 그랜드빌딩 301호(대림동 952-19)에 있습니다. 신대방역과 구로디지털단지 인근입니다. 출발지별 길찾기 신길동·신풍역 / 신대방동·신대방역 / 보라매역 주차 안내와 진료시간 보기"}},{"@type":"Question","name":"어떤 진료를 하나요?","acceptedAnswer":{"@type":"Answer","text":"일반진료, 치아교정, 임플란트, 심미보철, 턱관절 진료를 합니다. 앞니가 깨졌거나 색이 고민이라면 앞니 레진과 크라운의 차이와 라미네이트의 치아 삭제 범위를 먼저 살펴보세요."}},{"@type":"Question","name":"영어로 상담할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"한국어와 영어로 상담할 수 있습니다."}},{"@type":"Question","name":"진료시간은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"월·목·금 10:00–19:00, 화요일 10:00–20:30, 점심시간 13:00–14:00입니다. 토요일 10:00–14:00(점심시간 없음), 수요일은 주로 휴무이며 진료 시 예약이 필요합니다. 일요일과 공휴일은 휴무입니다."}},{"@type":"Question","name":"예약은 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"02-848-2875로 전화하거나 홈페이지의 네이버 예약 버튼을 이용해 주세요."}}]}</script>
   <link rel="stylesheet" href="/clinic-utilities.css">
@@ -592,23 +613,13 @@
       </div>
     </div>
   </section></details>
-<details class="clinic-detail" id="general-care"><summary><span data-i18n="navGeneral">일반진료</span></summary><section id="general-care-content" class="soft-bg py-6 md:py-28">
-    <div class="mx-auto max-w-7xl px-5 lg:px-8">
-      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-<article class="overflow-hidden rounded-[2rem] bg-white text-neutral-950 shadow-sm"><div class="p-6"><h3 class="text-2xl font-semibold">검진·스케일링</h3><p class="mt-4 leading-7 text-neutral-600">치아와 잇몸 상태를 확인하고 치석을 제거합니다.</p></div></article>
-<article class="overflow-hidden rounded-[2rem] bg-white text-neutral-950 shadow-sm"><div class="p-6"><h3 class="text-2xl font-semibold">충치치료</h3><p class="mt-4 leading-7 text-neutral-600">충치의 위치와 범위를 살펴 손상된 치아를 수복합니다.</p></div></article>
-<article class="overflow-hidden rounded-[2rem] bg-white text-neutral-950 shadow-sm"><div class="p-6"><h3 class="text-2xl font-semibold">신경치료</h3><p class="mt-4 leading-7 text-neutral-600">치아 안쪽 신경의 상태를 살펴 치료를 계획합니다.</p></div></article>
-<article class="overflow-hidden rounded-[2rem] bg-white text-neutral-950 shadow-sm"><div class="p-6"><h3 class="text-2xl font-semibold">잇몸치료</h3><p class="mt-4 leading-7 text-neutral-600">잇몸과 잇몸뼈의 상태에 맞춰 치료와 관리를 안내합니다.</p></div></article>
-<article class="overflow-hidden rounded-[2rem] bg-white shadow-sm ring-1 ring-black/5">
-          <div class="specialty-image-wrap relative h-52 overflow-hidden bg-white">
-            <img loading="lazy" decoding="async" src="visuals/care-3.webp" alt="턱관절" class="general-care-image h-full w-full object-cover" />
-          </div>
-          <div class="p-8">
-            <h3 class="text-2xl font-semibold tracking-[-0.04em]">턱관절</h3>
-            <p class="mt-4 leading-7 text-neutral-600">턱의 통증, 소리, 불편감을 살피고 생활 습관과 교합까지 함께 고려합니다.</p>
-          </div>
-        </article></div></div>
-  </section></details>
+<details class="clinic-detail" id="general-care"><summary><span data-i18n="navGeneral">일반진료</span></summary><section id="general-care-content"><div class="clinic-services">
+<article><svg aria-hidden="true" width="52" height="52" viewBox="0 0 60 60" stroke="#174c50" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="23" cy="23" r="16.5" fill="#e2f0ee"/><path d="M14 23a9 9 0 0 0 9 9" stroke="#609f9e"/><path d="M35 35L42 42"/><path d="M41 41L53 53" stroke-width="8"/></svg><div><h3>검진·스케일링</h3><p>치아와 잇몸 상태를 확인하고 치석을 제거합니다.</p></div></article>
+<article><svg aria-hidden="true" width="52" height="52" viewBox="0 0 60 60" stroke="#174c50" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M30 11C24 11 22 8 16 8C8 8 5 16 8 24C10 30 13 31 14 39L16 49Q18 57 22 51L27 38Q30 31 33 38L38 51Q42 57 44 49L46 39C47 31 50 30 52 24C55 16 52 8 44 8C38 8 36 11 30 11Z"/><path d="M19 9L22 19Q23 22 26 22H34Q37 22 38 19L41 9Q30 13 19 9Z" stroke="none" fill="#409997"/></svg><div><h3>충치치료</h3><p>충치의 위치와 범위를 살펴 손상된 치아를 수복합니다.</p></div></article>
+<article><svg aria-hidden="true" width="52" height="52" viewBox="0 0 60 60" stroke="#174c50" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M19 12Q6 9 9 22C11 29 16 29 17 38L19 50Q20 56 24 51L32 38Q36 32 43 29Q52 25 51 17Q50 12 46 12"/><g transform="rotate(20 32 23)"><path d="M32 6V13" stroke-width="8"/><path d="M23 19H41"/><path d="M29 24H35L32 47Z" fill="#409997" stroke="none"/></g></svg><div><h3>신경치료</h3><p>치아 안쪽 신경의 상태를 살펴 치료를 계획합니다.</p></div></article>
+<article><svg aria-hidden="true" width="52" height="52" viewBox="0 0 60 60" stroke="#174c50" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M13 31C12 24 5 17 10 10C14 5 20 10 25 10C31 10 36 5 40 10C45 17 38 24 37 31"/><path d="M14 40L16 50Q18 57 22 51L25 44L29 51Q33 57 35 50L36 40"/><path d="M5 29Q24 42 44 29L55 29" stroke="#409997" stroke-width="5"/><path d="M55 7L48 18L45 36" stroke-width="3.6"/></svg><div><h3>잇몸치료</h3><p>잇몸과 잇몸뼈의 상태에 맞춰 치료와 관리를 안내합니다.</p></div></article>
+<article><svg aria-hidden="true" width="52" height="52" viewBox="0 0 60 60" stroke="#174c50" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18C17 18 17 8 29 8S41 18 54 18"/><path d="M18 22Q28 14 39 22" stroke="#409997" stroke-width="5"/><path d="M10 52C12 44 18 42 18 34C18 25 37 24 38 32C39 37 30 37 32 43C34 49 44 51 52 51" fill="#e2f0ee"/></svg><div><h3>턱관절</h3><p>턱의 통증, 소리, 불편감을 살피고 생활 습관과 교합까지 함께 고려합니다.</p></div></article>
+</div></section></details>
 <details class="clinic-detail" id="signature-care"><summary><span data-i18n="navSpecialty">전문진료</span></summary><section id="signature-care-content" class="signature-bg py-24 text-white md:py-28">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-end">
