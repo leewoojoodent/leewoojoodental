@@ -378,19 +378,9 @@
     {src:'precision.jpg',position:'50% 50%',mobile:'50% 45%'}
   ];
   let front = frame.children[0], back = frame.children[1], index = 0;
-  let timer, running = false, started = false, active = [slides[0]];
+  let timer, running = false, started = false, active = slides;
   const interval = 3000, fadeDuration = 750;
-  const check = async data => {
-    const image = new Image();
-    image.fetchPriority = 'low';
-    image.src = data.src;
-    try { await image.decode(); return data; } catch { return null; }
-  };
-  const loadPhotos = async () => {
-    const uploaded = (await Promise.all(slides.slice(1).map(check))).filter(Boolean);
-    const additional = uploaded.length ? uploaded : (await Promise.all(fallback.map(check))).filter(Boolean);
-    active = [slides[0], ...additional];
-  };
+  const failed = new Set();
   function schedule(delay = interval) {
     clearTimeout(timer);
     if (started && !document.hidden) timer = setTimeout(advance,delay);
@@ -399,8 +389,7 @@
     if (running || document.hidden || !started) return;
     running = true;
     try {
-      if (active.length < 2) await loadPhotos();
-      if (active.length < 2 || document.hidden) return;
+      if (document.hidden) return;
       const next = (index + 1) % active.length;
       const data = active[next];
       back.hidden = true;
@@ -409,11 +398,21 @@
       else {back.removeAttribute('srcset');back.removeAttribute('sizes');}
       back.src = data.src;
       try { await back.decode(); } catch {
-        active.splice(next,1);
-        index = Math.max(0,active.findIndex(p => p.src === front.getAttribute('src')));
+        // Keep the current photo visible, then retry skipped photos on the next circuit.
+        failed.add(data.src);
+        index = next;
+        if (active === slides && slides.slice(1).every(photo => failed.has(photo.src))) {
+          active = [slides[0], ...fallback];
+          index = 0;
+        }
         return;
       }
       if (document.hidden) return;
+      failed.delete(data.src);
+      if (next === 0 && active !== slides) {
+        active = slides;
+        failed.clear();
+      }
       back.classList.toggle('clinic-photo-extra',next !== 0);
       back.style.setProperty('--slide-position',data.position || '50% 50%');
       back.style.setProperty('--slide-mobile-position',data.mobile || '50% 55%');
@@ -438,7 +437,6 @@
     if (started || starting) return;
     starting = true;
     try { await front.decode(); } catch {}
-    await loadPhotos();
     started = true;
     schedule();
   }

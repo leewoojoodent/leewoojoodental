@@ -274,6 +274,9 @@
     @media(max-width:700px){.clinic-bar a[href="#home"]{width:min(140.18px,36vw)}}
     html {scrollbar-gutter:stable}
     html.welcoming .clinic-bar img {visibility:hidden}
+    @media (max-width: 767px) {
+      #philosophy-content h2 {word-break:normal;overflow-wrap:anywhere;text-wrap:balance}
+    }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://leewjdent.kr/zh.html#faq","name":"常见问题","inLanguage":"zh-CN","isPartOf":{"@id":"https://leewjdent.kr/zh.html#webpage"},"mainEntity":[{"@type":"Question","name":"诊所在哪里？","acceptedAnswer":{"@type":"Answer","text":"位于首尔永登浦区始兴大路675号 Samsung YJ Grand 大厦301室（大林洞952-19），靠近新大方站和九老数码园区，也方便新吉洞、新丰站、铜雀区新大方洞及波拉梅周边的患者就诊。"}},{"@type":"Question","name":"提供哪些牙科诊疗？","acceptedAnswer":{"@type":"Answer","text":"提供基础牙科、正畸、种植牙、美学修复及颞下颌关节诊疗。检查后说明适合患者的治疗方案。"}},{"@type":"Question","name":"可以用英语咨询吗？","acceptedAnswer":{"@type":"Answer","text":"可使用韩语和英语咨询。"}},{"@type":"Question","name":"诊疗时间是什么时候？","acceptedAnswer":{"@type":"Answer","text":"周一、周四、周五10:00–19:00，周二10:00–20:30，午休13:00–14:00。周六10:00–14:00（无午休）。周三通常休诊，如需就诊请提前预约。周日及公休日休诊。"}},{"@type":"Question","name":"如何预约？","acceptedAnswer":{"@type":"Answer","text":"请拨打02-848-2875，或通过本网站的Naver预约按钮预约。"}}]}</script>
   <link rel="stylesheet" href="/clinic-utilities.css">
@@ -378,19 +381,9 @@
     {src:'precision.jpg',position:'50% 50%',mobile:'50% 45%'}
   ];
   let front = frame.children[0], back = frame.children[1], index = 0;
-  let timer, running = false, started = false, active = [slides[0]];
+  let timer, running = false, started = false, active = slides;
   const interval = 3000, fadeDuration = 750;
-  const check = async data => {
-    const image = new Image();
-    image.fetchPriority = 'low';
-    image.src = data.src;
-    try { await image.decode(); return data; } catch { return null; }
-  };
-  const loadPhotos = async () => {
-    const uploaded = (await Promise.all(slides.slice(1).map(check))).filter(Boolean);
-    const additional = uploaded.length ? uploaded : (await Promise.all(fallback.map(check))).filter(Boolean);
-    active = [slides[0], ...additional];
-  };
+  const failed = new Set();
   function schedule(delay = interval) {
     clearTimeout(timer);
     if (started && !document.hidden) timer = setTimeout(advance,delay);
@@ -399,8 +392,7 @@
     if (running || document.hidden || !started) return;
     running = true;
     try {
-      if (active.length < 2) await loadPhotos();
-      if (active.length < 2 || document.hidden) return;
+      if (document.hidden) return;
       const next = (index + 1) % active.length;
       const data = active[next];
       back.hidden = true;
@@ -409,11 +401,21 @@
       else {back.removeAttribute('srcset');back.removeAttribute('sizes');}
       back.src = data.src;
       try { await back.decode(); } catch {
-        active.splice(next,1);
-        index = Math.max(0,active.findIndex(p => p.src === front.getAttribute('src')));
+        // Keep the current photo visible, then retry skipped photos on the next circuit.
+        failed.add(data.src);
+        index = next;
+        if (active === slides && slides.slice(1).every(photo => failed.has(photo.src))) {
+          active = [slides[0], ...fallback];
+          index = 0;
+        }
         return;
       }
       if (document.hidden) return;
+      failed.delete(data.src);
+      if (next === 0 && active !== slides) {
+        active = slides;
+        failed.clear();
+      }
       back.classList.toggle('clinic-photo-extra',next !== 0);
       back.style.setProperty('--slide-position',data.position || '50% 50%');
       back.style.setProperty('--slide-mobile-position',data.mobile || '50% 55%');
@@ -438,7 +440,6 @@
     if (started || starting) return;
     starting = true;
     try { await front.decode(); } catch {}
-    await loadPhotos();
     started = true;
     schedule();
   }
