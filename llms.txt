@@ -1,0 +1,53 @@
+# LeeWooJoo Dental Clinic | 이우주치과의원 | LeeWooJoo牙科
+
+> Official website of a dental clinic in Daerim-dong, Yeongdeungpo-gu, Seoul, South Korea. Consultations are available in Korean and English. The site also offers written information in Simplified Chinese.
+
+The clinic is in Room 301, Samsung YJ Grand Building, 675 Siheung-daero, Yeongdeungpo-gu, Seoul. For current hours, directions and appointment options, see the clinic homepage in your language. A direct appointment request requires confirmation from the clinic.
+
+## English
+
+- [Clinic hours, directions and appointments](https://leewjdent.kr/)
+- [Orthodontics](https://leewjdent.kr/en/orthodontics/)
+- [Dental implants](https://leewjdent.kr/en/implant/)
+- [Aesthetic restorations](https://leewjdent.kr/en/aesthetic/)
+- [Veneers](https://leewjdent.kr/en/veneers/)
+- [Gum care and scaling](https://leewjdent.kr/en/periodontal/)
+- [Dental insurance in Korea](https://leewjdent.kr/en/insurance/)
+- [Jaw pain and jaw movement](https://leewjdent.kr/en/tmj/)
+- [Dental care guide](https://leewjdent.kr/en/dental-guide/)
+- [Children’s teeth](https://leewjdent.kr/en/children/)
+- [Medical conditions and medications](https://leewjdent.kr/en/medical-conditions/)
+- [Tooth pain and decay](https://leewjdent.kr/en/tooth-pain/)
+- [Dr. Lee Woo Joo](https://leewjdent.kr/en/doctor/)
+
+## 한국어
+
+- [진료시간·오시는 길·예약](https://leewjdent.kr/ko.html)
+- [치아교정](https://leewjdent.kr/orthodontics/)
+- [임플란트](https://leewjdent.kr/implant/)
+- [앞니 심미보철](https://leewjdent.kr/aesthetic/)
+- [라미네이트](https://leewjdent.kr/veneers/)
+- [잇몸 치료와 스케일링](https://leewjdent.kr/periodontal/)
+- [치과 건강보험](https://leewjdent.kr/insurance/)
+- [턱관절 통증과 입 벌리기 불편함](https://leewjdent.kr/tmj/)
+- [치과 건강정보](https://leewjdent.kr/dental-guide/)
+- [어린이 치아](https://leewjdent.kr/children/)
+- [전신질환과 복용 약물](https://leewjdent.kr/medical-conditions/)
+- [치통과 충치](https://leewjdent.kr/tooth-pain/)
+- [이우주 원장 소개](https://leewjdent.kr/doctor/)
+
+## 简体中文
+
+- [门诊时间、交通与预约](https://leewjdent.kr/zh.html)
+- [牙齿正畸](https://leewjdent.kr/zh/orthodontics/)
+- [种植牙](https://leewjdent.kr/zh/implant/)
+- [美学修复](https://leewjdent.kr/zh/aesthetic/)
+- [牙齿贴面](https://leewjdent.kr/zh/veneers/)
+- [洁牙与牙周治疗](https://leewjdent.kr/zh/periodontal/)
+- [韩国牙科健康保险](https://leewjdent.kr/zh/insurance/)
+- [颞下颌关节疼痛与张口困难](https://leewjdent.kr/zh/tmj/)
+- [口腔健康知识](https://leewjdent.kr/zh/dental-guide/)
+- [儿童牙齿](https://leewjdent.kr/zh/children/)
+- [全身疾病与用药](https://leewjdent.kr/zh/medical-conditions/)
+- [牙痛与龋齿](https://leewjdent.kr/zh/tooth-pain/)
+- [李宇宙院长简介](https://leewjdent.kr/zh/doctor/)
