@@ -1,0 +1,38 @@
+name: Verify published pages and hero images
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/verify-clinic-pages.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check public site without modifying content
+        shell: python
+        run: |
+          import json, urllib.request
+          failed = []
+          for path in ['/', '/ko.html', '/zh.html', '/blog-catalog.json', '/intro-hero-1672.webp', '/intro-hero-840.webp', '/veneers/', '/en/veneers/']:
+              try:
+                  with urllib.request.urlopen('https://leewjdent.kr' + path, timeout=15) as response:
+                      body = response.read()
+                      print(path, response.status, len(body))
+                      if path.endswith('.json'):
+                          posts = json.loads(body)['posts']
+                          print('Catalog count', len(posts), 'Newest URLs', [p['url'] for p in posts[:2]])
+                          if not posts:
+                              raise ValueError('Empty catalog')
+                      elif path.endswith('.webp'):
+                          if body[8:12] != b'WEBP':
+                              raise ValueError('Invalid WebP')
+                      elif b'<html' not in body.lower() or b'leewjdent.kr' not in body:
+                          raise ValueError('Unexpected page')
+              except Exception as error:
+                  print(path, str(error))
+                  failed.append(path)
+          if failed:
+              raise SystemExit('Failed checks: ' + ', '.join(failed))
